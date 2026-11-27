@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 import re
@@ -14,6 +15,7 @@ SERVER = f"http://127.0.0.1:{PORT}"
 TRANSCRIPT = "check one two"
 IME = f"{PKG}/com.whisperonnx.WhisperInputMethodService"
 CHECK_SCREEN = f"{PKG}/com.whisperonnx.devicecheck.DeviceCheckActivity"
+STATE_FILE = "device_check_state.json"
 PREFS = f"""<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
     <string name="backend_type">openai</string>
@@ -69,11 +71,27 @@ def nodes():
     return found
 
 
+KEYBOARD_KEY = re.compile(r"btn[A-Z]")
+ALL_KEYS = {"btnBullet", "btnDot", "btnSpace", "btnDash", "btnDel", "btnEnter", "btnRecord", "btnSendTarget",
+            "btnModeAuto", "btnToolbarToggle"}
+KEYS = {}
+
+
 def node(rid):
+    found = None
     for n in nodes():
-        if n.get("resource-id") == f"{PKG}:id/{rid}":
-            return n
-    return None
+        name = n.get("resource-id", "").removeprefix(f"{PKG}:id/")
+        if KEYBOARD_KEY.match(name) and n.get("bounds"):
+            KEYS[name] = center(n)
+        if name == rid:
+            found = n
+    return found
+
+
+def position(rid):
+    if rid in KEYS:
+        return KEYS[rid]
+    return center(wait(rid, lambda: node(rid)))
 
 
 def center(n):
@@ -88,43 +106,59 @@ def present(value):
 
 
 def wait(what, fn, timeout=10):
-    end = time.time() + timeout
+    began = time.time()
+    end = began + timeout
     while time.time() < end:
         try:
             value = fn()
         except OSError:
             value = None
         if present(value):
+            if time.time() - began > 2:
+                print(f"  slow: {time.time() - began:.1f} s waiting for {what}")
             return value
-        time.sleep(0.4)
+        time.sleep(0.1)
     raise AssertionError(f"timed out waiting for {what}")
 
 
 def tap(rid):
-    x, y = center(wait(rid, lambda: node(rid)))
+    x, y = position(rid)
     shell(f"input tap {x} {y}")
-    time.sleep(0.4)
+    time.sleep(0.1)
 
 
 def hold(rid, ms):
-    x, y = center(wait(rid, lambda: node(rid)))
+    x, y = position(rid)
     shell(f"input swipe {x} {y} {x} {y} {ms}")
 
 
 def drag(rid, dx_dp):
-    n = wait(rid, lambda: node(rid))
-    x, y = center(n)
+    x, y = position(rid)
     density = int(re.search(r"(\d+)", shell("wm density").split(":")[-1]).group(1)) / 160
     shell(f"input swipe {x} {y} {x + int(dx_dp * density)} {y} 600")
-    time.sleep(0.4)
+    time.sleep(0.1)
+
+
+def check_screen_state():
+    raw = shell(f"run-as {PKG} cat files/{STATE_FILE}", check=False)
+    try:
+        return json.loads(raw)
+    except ValueError:
+        return None
 
 
 def field_text():
-    n = node("check_field")
-    if n is None:
-        return None
-    text = n.get("text", "")
-    return "" if text == n.get("hint", "\0") or text == "Device check field" else text
+    state = check_screen_state()
+    return state["text"] if state else None
+
+
+def now():
+    return shell("date '+%m-%d %H:%M:%S.%N'").strip()[:18]
+
+
+def logged(since, tag, prefix):
+    log = shell(f"logcat -d -v raw -T '{since}' -s {tag}:D", check=False)
+    return re.findall(rf"^{re.escape(prefix)}(.*)$", log, re.M)
 
 
 def pref(name):
@@ -151,40 +185,44 @@ def label(name, *args):
     return text
 
 
-def keyboard_status():
-    texts = [getattr(node(rid), "get", lambda k: None)("text") for rid in ("tv_status_inline", "tv_status")]
-    return next((t for t in texts if t), None)
+def keyboard_statuses(since):
+    return logged(since, "KeyboardService", "Status: ")
 
 
 def fail(path, **how):
     server("/fail", json.dumps({"path": path, **how}).encode())
 
 
-def wait_status(what, expected):
-    seen = []
-
-    def matches():
-        status = keyboard_status()
-        if status and status not in seen:
-            seen.append(status)
-        return status == expected
-
+def wait_status(what, since, matches):
     try:
-        wait(what, matches, 15)
+        wait(what, lambda: any(matches(s) for s in keyboard_statuses(since)), 15)
     except AssertionError:
-        raise AssertionError(f"expected status {expected!r}, saw {seen or 'none'}")
+        raise AssertionError(f"timed out waiting for {what}; the keyboard showed {keyboard_statuses(since) or 'nothing'}")
 
 
 def quick_record_finished(since):
-    log = shell(f"logcat -d -v raw -T '{since}' -s QuickRecord:D", check=False)
-    return re.findall(r"^Finished: (.*)$", log, re.M)
+    return logged(since, "QuickRecord", "Finished: ")
+
+
+def keyboard_shown():
+    return "mInputShown=true" in shell("dumpsys input_method | grep mInputShown", check=False)
+
+
+def leave_check_screen():
+    KEYS.clear()
 
 
 def open_check_screen():
-    shell(f"am start -n {CHECK_SCREEN} --activity-clear-task")
-    wait("the device check screen", lambda: node("check_field"), 15)
-    wait("the keyboard", lambda: node("btnRecord"), 15)
-    wait("an empty field", lambda: field_text() == "")
+    on_top = KEYS and f"{CHECK_SCREEN}" in shell("dumpsys activity activities | grep topResumedActivity", check=False)
+    if not on_top:
+        KEYS.clear()
+    shell(f"run-as {PKG} rm -f files/{STATE_FILE}", check=False)
+    shell(f"am start -n {CHECK_SCREEN} --activity-clear-top")
+    wait("the device check screen with an empty field", lambda: check_screen_state() == {"text": "", "enter": 0}, 15)
+    wait("the keyboard", keyboard_shown, 15)
+    if not KEYS:
+        time.sleep(0.5)
+        wait("every key of the settled keyboard", lambda: node("btnRecord") is not None and ALL_KEYS <= KEYS.keys(), 15)
 
 
 def check_keys():
@@ -197,7 +235,7 @@ def check_keys():
     tap("btnDel")
     wait("delete to remove one character", lambda: field_text() == "- . ")
     tap("btnEnter")
-    wait("enter to run the field's action", lambda: getattr(node("check_done_count"), "get", lambda k: None)("text") == "Enter actions: 1")
+    wait("enter to run the field's action", lambda: (check_screen_state() or {}).get("enter") == 1)
 
 
 def check_cursor_drag():
@@ -211,7 +249,7 @@ def check_cursor_drag():
 
 
 def record(rid="btnRecord"):
-    hold(rid, 2500)
+    hold(rid, 1200)
 
 
 def check_dictation_at_cursor():
@@ -240,20 +278,26 @@ def check_send_target():
 
 def check_toggles_are_saved():
     open_check_screen()
-    for rid, key in (("btnModeAuto", "imeModeAuto"), ("btnToolbarToggle", "imeToolbarExpanded")):
+    expanded = dict(KEYS)
+    for rid, key, moves_keys in (("btnModeAuto", "imeModeAuto", False),
+                                 ("btnToolbarToggle", "imeToolbarExpanded", True)):
         before = pref(key)
         tap(rid)
         wait(f"{key} to change", lambda: pref(key) != before)
+        if moves_keys:
+            KEYS.clear()
         tap(rid)
         wait(f"{key} to change back", lambda: pref(key) == before)
+        KEYS.update(expanded)
 
 
 def check_quick_record():
+    leave_check_screen()
     shell("input keyevent KEYCODE_HOME")
     server("/reset", b"")
     start = f"am start -n {PKG}/com.whisperonnx.QuickRecordActivity --ei endpoint 1"
     shell(start)
-    time.sleep(2.5)
+    time.sleep(1.2)
     shell(start)
     sent = wait("quick record to POST to endpoint 1", lambda: events("/endpoint/1"), 15)
     assert TRANSCRIPT in sent[0]["body"], f"endpoint body has no transcript: {sent[0]['body']!r}"
@@ -263,9 +307,10 @@ def check_server_error():
     open_check_screen()
     server("/reset", b"")
     fail("/v1/audio/transcriptions", code=500, body="boom")
+    since = now()
     record()
-    wait_status("the server error in the keyboard",
-                label("status_with_detail", label("status_server_rejected"), "500: boom"))
+    expected = label("status_with_detail", label("status_server_rejected"), "500: boom")
+    wait_status(f"the server error {expected!r} in the keyboard", since, lambda s: s == expected)
     assert field_text() == "", "a failed transcription typed into the field"
 
 
@@ -273,9 +318,10 @@ def check_network_error():
     open_check_screen()
     server("/reset", b"")
     fail("/v1/audio/transcriptions", drop=True)
+    since = now()
     record()
     prefix = label("status_network_error")
-    wait("the network error in the keyboard", lambda: (keyboard_status() or "").startswith(prefix), 15)
+    wait_status(f"a network error {prefix!r} in the keyboard", since, lambda s: s.startswith(prefix))
     assert field_text() == "", "a failed transcription typed into the field"
 
 
@@ -296,20 +342,22 @@ def check_endpoint_error():
     expected = label("endpoint_failed", "Check", label("send_failed_http", 503))
 
     def send():
+        since = now()
         record()
-        wait_status("the endpoint error in the keyboard", expected)
+        wait_status(f"the endpoint error {expected!r} in the keyboard", since, lambda s: s == expected)
 
     with_send_target(send)
 
 
 def check_quick_record_error():
+    leave_check_screen()
     shell("input keyevent KEYCODE_HOME")
     server("/reset", b"")
     fail("/endpoint/1", code=503)
-    since = shell("date '+%m-%d %H:%M:%S.000'").strip()
+    since = now()
     start = f"am start -n {PKG}/com.whisperonnx.QuickRecordActivity --ei endpoint 1"
     shell(start)
-    time.sleep(2.5)
+    time.sleep(1.2)
     shell(start)
     finished = wait("quick record to finish", lambda: quick_record_finished(since), 15)
     expected = label("endpoint_failed", "Check", label("send_failed_http", 503))
@@ -317,9 +365,9 @@ def check_quick_record_error():
 
 
 def open_dictionary_screen():
+    leave_check_screen()
     shell(f"am start -n {PKG}/com.whisperonnx.settings.SettingsActivity --activity-clear-task")
     tap("row_dictionary")
-    wait("the dictionary screen", lambda: node("btn_dictionary_add"))
 
 
 def check_dictionary():
@@ -350,6 +398,7 @@ def dismiss_notices():
 
 
 def check_test_screen():
+    leave_check_screen()
     server("/reset", b"")
     shell(f"am start -n {PKG}/com.whisperonnx.MainActivity")
     wait("the test screen, after dismissing its first-run notices", dismiss_notices, 20)
@@ -372,6 +421,17 @@ CHECKS = [check_keys, check_cursor_drag, check_dictation_at_cursor, check_send_t
           check_network_error, check_endpoint_error, check_quick_record_error, check_dictionary]
 
 
+def install(apk):
+    with open(apk, "rb") as f:
+        local = hashlib.file_digest(f, "sha256").hexdigest()
+    installed = shell(f"pm path {PKG} | head -1 | cut -d: -f2", check=False).strip()
+    if installed and local in shell(f"sha256sum {installed}", check=False):
+        return
+    adb("push", apk, "/data/local/tmp/chato-check.apk")
+    shell("pm install -r -g /data/local/tmp/chato-check.apk")
+    shell("rm /data/local/tmp/chato-check.apk")
+
+
 def setup():
     if "device" not in adb("get-state", check=False):
         sys.exit("No device. Is USB debugging on and the phone unlocked?")
@@ -379,9 +439,7 @@ def setup():
     if re.search(r"mKeyguardShowing=true|isKeyguardShowing=true|mShowingLockscreen=true", window):
         sys.exit("The phone is locked. Unlock it and run again.")
     apk = os.path.join(ROOT, "app/build/outputs/apk/debug/app-debug.apk")
-    adb("push", apk, "/data/local/tmp/chato-check.apk")
-    shell("pm install -r -g /data/local/tmp/chato-check.apk")
-    shell("rm /data/local/tmp/chato-check.apk")
+    install(apk)
     shell(f"am force-stop {PKG}")
     shell(f"run-as {PKG} sh -c 'mkdir -p shared_prefs && cat > shared_prefs/{PKG}_preferences.xml'", stdin=PREFS)
     adb("reverse", f"tcp:{PORT}", f"tcp:{PORT}")
@@ -409,17 +467,20 @@ def main():
         previous = setup()
         try:
             failed = 0
+            began_all = time.time()
             wanted = sys.argv[1:]
             for check in CHECKS:
                 if wanted and check.__name__ not in wanted:
                     continue
+                began = time.time()
                 try:
                     check()
-                    print(f"PASS {check.__name__}")
+                    print(f"PASS {check.__name__} ({time.time() - began:.1f} s)")
                 except Exception as e:
                     failed += 1
-                    print(f"FAIL {check.__name__}: {e}")
+                    print(f"FAIL {check.__name__} ({time.time() - began:.1f} s): {e}")
                     print("  on screen: " + describe_screen())
+            print(f"{'FAILED' if failed else 'PASSED'} in {time.time() - began_all:.0f} s")
         finally:
             teardown(previous)
     finally:

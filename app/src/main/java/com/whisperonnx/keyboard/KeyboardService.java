@@ -594,6 +594,7 @@ public class KeyboardService extends InputMethodService {
     private void showStatus(String message) {
         handler.removeCallbacks(hideStatus);
         statusMessage = message;
+        Log.i(TAG, "Status: " + message);
         updateStatusViews();
     }
 
