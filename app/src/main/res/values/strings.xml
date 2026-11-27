@@ -45,6 +45,13 @@
     <string name="whisper_test" translatable="false">Chato</string>
     <string name="settings_test_title">Test transcription</string>
     <string name="settings_test_summary">Record and see the text from the current backend</string>
+    <string name="settings_dictionary_title">Dictionary</string>
+    <string name="settings_dictionary_summary">Replace words in the text, e.g. “dash” with “-”</string>
+    <string name="dictionary_help">Each entry replaces what you say with what you want written, before the text is typed or sent. Case is ignored, and only whole words match, so “one” doesn’t change “someone”. Spaces count: “ dash ” turns “a dash b” into “a-b”. When entries overlap, the longer one wins.</string>
+    <string name="dictionary_spoken">Spoken</string>
+    <string name="dictionary_written">Written</string>
+    <string name="dictionary_add">Add entry</string>
+    <string name="dictionary_delete">Delete entry</string>
     <string name="test_append">Append</string>
     <string name="append_summary">Keep earlier results and add new text after them</string>
     <string name="test_result">Result</string>

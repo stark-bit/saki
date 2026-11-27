@@ -3,6 +3,11 @@ package com.whisperonnx.prefs;
 import android.content.Context;
 import android.content.SharedPreferences;
 import androidx.preference.PreferenceManager;
+import java.util.ArrayList;
+import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 public final class Prefs {
     public static final String ENGINE_WHISPER = "whisper";
@@ -28,6 +33,7 @@ public final class Prefs {
     private static final String QUICK_RECORD_ENDPOINT = "quickRecordEndpoint";
     private static final String ASK_FOR_STAR = "askForStar";
     private static final String STAR_VERSION_CODE = "versionCode";
+    private static final String DICTIONARY = "dictionary";
 
     public enum EndpointField {
         NAME("name", ""),
@@ -193,6 +199,32 @@ public final class Prefs {
 
     public void setStarVersion(int versionCode) {
         putInt(STAR_VERSION_CODE, versionCode);
+    }
+
+    public List<DictionaryEntry> dictionary() {
+        List<DictionaryEntry> entries = new ArrayList<>();
+        try {
+            JSONArray stored = new JSONArray(sp.getString(DICTIONARY, "[]"));
+            for (int i = 0; i < stored.length(); i++) {
+                JSONObject entry = stored.getJSONObject(i);
+                entries.add(new DictionaryEntry(entry.optString("spoken"), entry.optString("written")));
+            }
+        } catch (JSONException e) {
+            return entries;
+        }
+        return entries;
+    }
+
+    public void setDictionary(List<DictionaryEntry> entries) {
+        JSONArray stored = new JSONArray();
+        try {
+            for (DictionaryEntry entry : entries) {
+                stored.put(new JSONObject().put("spoken", entry.spoken()).put("written", entry.written()));
+            }
+        } catch (JSONException e) {
+            throw new IllegalStateException(e);
+        }
+        putString(DICTIONARY, stored.toString());
     }
 
     private static String widgetKey(int widgetId) {

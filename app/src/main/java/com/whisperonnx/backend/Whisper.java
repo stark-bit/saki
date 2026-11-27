@@ -412,8 +412,9 @@ public class Whisper {
     }
 
     private void sendResult(WhisperResult whisperResult) {
-        if (mUpdateListener != null) {
-            mUpdateListener.onResultReceived(whisperResult);
-        }
+        if (mUpdateListener == null) return;
+        Dictionary dictionary = new Dictionary(Prefs.of(mContext).dictionary());
+        mUpdateListener.onResultReceived(new WhisperResult(
+                dictionary.apply(whisperResult.getResult()), whisperResult.getLanguage(), whisperResult.getTask()));
     }
 }

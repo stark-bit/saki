@@ -69,6 +69,7 @@ public class SettingsActivity extends AppCompatActivity {
 
         findViewById(R.id.row_test_transcription)
                 .setOnClickListener(v -> Components.open(this, Components.TEST_SCREEN));
+        findViewById(R.id.row_dictionary).setOnClickListener(v -> Components.open(this, Components.DICTIONARY));
 
         Spinner spinnerBackendType = findViewById(R.id.spinner_backend_type);
         LinearLayout layoutOpenaiSettings = findViewById(R.id.layout_openai_settings);

@@ -22,8 +22,8 @@ import org.junit.Test;
 
 public class ArchitectureTest {
     private static final String ROOT = "com.whisperonnx";
-    private static final List<String> FEATURES =
-            Arrays.asList("keyboard", "quickrecord", "voiceinput", "testscreen", "setup", "settings", "devicecheck");
+    private static final List<String> FEATURES = Arrays.asList(
+            "keyboard", "quickrecord", "voiceinput", "testscreen", "setup", "settings", "dictionary", "devicecheck");
     private static final String[] CORE = {
         ROOT + ".backend..", ROOT + ".recording..", ROOT + ".endpoint..", ROOT + ".prefs.."
     };
@@ -227,6 +227,8 @@ public class ArchitectureTest {
                 .haveFullyQualifiedName(ROOT + ".endpoint.SendSession")
                 .or()
                 .haveFullyQualifiedName(ROOT + ".backend.TdtDecoder")
+                .or()
+                .haveFullyQualifiedName(ROOT + ".backend.Dictionary")
                 .or()
                 .haveFullyQualifiedName(ROOT + ".recording.RecordBuffer")
                 .or()

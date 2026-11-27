@@ -4,6 +4,8 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import java.util.Arrays;
+import java.util.List;
 import org.junit.Test;
 
 public class PrefsTest {
@@ -22,6 +24,15 @@ public class PrefsTest {
         assertEquals(Prefs.DEFAULT_ENDPOINT_BODY, prefs.endpointText(1, Prefs.EndpointField.BODY));
         assertEquals("", prefs.endpointText(1, Prefs.EndpointField.URL));
         assertTrue(prefs.endpointCombine(1));
+        assertTrue(prefs.dictionary().isEmpty());
+    }
+
+    @Test
+    public void dictionaryKeepsOrderAndAwkwardText() {
+        List<DictionaryEntry> entries =
+                Arrays.asList(new DictionaryEntry("dash", "-"), new DictionaryEntry("quote \"x\"", "\\ {} []"));
+        prefs.setDictionary(entries);
+        assertEquals(entries, prefs.dictionary());
     }
 
     @Test

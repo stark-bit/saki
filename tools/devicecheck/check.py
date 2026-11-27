@@ -316,6 +316,29 @@ def check_quick_record_error():
     assert finished == [expected], f"quick record showed {finished}, expected {expected!r}"
 
 
+def open_dictionary_screen():
+    shell(f"am start -n {PKG}/com.whisperonnx.settings.SettingsActivity --activity-clear-task")
+    tap("row_dictionary")
+    wait("the dictionary screen", lambda: node("btn_dictionary_add"))
+
+
+def check_dictionary():
+    open_dictionary_screen()
+    tap("btn_dictionary_add")
+    shell("input text one")
+    tap("edit_dictionary_written")
+    shell("input text 1")
+    wait("the entry to be saved", lambda: re.search(r"one.*1", pref("dictionary") or ""))
+    open_check_screen()
+    server("/reset", b"")
+    record()
+    expected = TRANSCRIPT.replace("one", "1")
+    wait(f"{expected!r} in the field", lambda: expected in (field_text() or ""), 15)
+    open_dictionary_screen()
+    tap("btn_dictionary_delete")
+    wait("the entry to be deleted", lambda: pref("dictionary") == "[]")
+
+
 def dismiss_notices():
     found = nodes()
     ok = [n for n in found if n.get("resource-id") == "android:id/button1"]
@@ -346,7 +369,7 @@ STRINGS = {}
 
 CHECKS = [check_keys, check_cursor_drag, check_dictation_at_cursor, check_send_target,
           check_toggles_are_saved, check_quick_record, check_test_screen, check_server_error,
-          check_network_error, check_endpoint_error, check_quick_record_error]
+          check_network_error, check_endpoint_error, check_quick_record_error, check_dictionary]
 
 
 def setup():
@@ -356,7 +379,9 @@ def setup():
     if re.search(r"mKeyguardShowing=true|isKeyguardShowing=true|mShowingLockscreen=true", window):
         sys.exit("The phone is locked. Unlock it and run again.")
     apk = os.path.join(ROOT, "app/build/outputs/apk/debug/app-debug.apk")
-    adb("install", "-r", "-g", apk)
+    adb("push", apk, "/data/local/tmp/chato-check.apk")
+    shell("pm install -r -g /data/local/tmp/chato-check.apk")
+    shell("rm /data/local/tmp/chato-check.apk")
     shell(f"am force-stop {PKG}")
     shell(f"run-as {PKG} sh -c 'mkdir -p shared_prefs && cat > shared_prefs/{PKG}_preferences.xml'", stdin=PREFS)
     adb("reverse", f"tcp:{PORT}", f"tcp:{PORT}")
