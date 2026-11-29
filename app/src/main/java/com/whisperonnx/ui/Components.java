@@ -9,6 +9,7 @@ public final class Components {
     public static final String SETUP_SCREEN = "com.whisperonnx.setup.SetupActivity";
     public static final String SETTINGS = "com.whisperonnx.settings.SettingsActivity";
     public static final String DICTIONARY = "com.whisperonnx.dictionary.DictionaryActivity";
+    public static final String BACKUP = "com.whisperonnx.backup.BackupActivity";
     public static final String KEYBOARD = "com.whisperonnx.WhisperInputMethodService";
     public static final String QUICK_RECORD_WIDGET = "com.whisperonnx.QuickRecordWidget";
 

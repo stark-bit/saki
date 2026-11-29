@@ -4,52 +4,56 @@
 <import-control pkg="com.whisperonnx" strategyOnMismatch="allowed">
 
     <subpackage name="keyboard">
-        <disallow pkg="com\.whisperonnx\.(quickrecord|voiceinput|testscreen|setup|settings|dictionary|thirdparty)" regex="true"/>
+        <disallow pkg="com\.whisperonnx\.(quickrecord|voiceinput|testscreen|setup|settings|dictionary|backup|thirdparty)" regex="true"/>
     </subpackage>
     <subpackage name="quickrecord">
-        <disallow pkg="com\.whisperonnx\.(keyboard|voiceinput|testscreen|setup|settings|dictionary|thirdparty)" regex="true"/>
+        <disallow pkg="com\.whisperonnx\.(keyboard|voiceinput|testscreen|setup|settings|dictionary|backup|thirdparty)" regex="true"/>
     </subpackage>
     <subpackage name="voiceinput">
-        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|testscreen|setup|settings|dictionary|thirdparty)" regex="true"/>
+        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|testscreen|setup|settings|dictionary|backup|thirdparty)" regex="true"/>
     </subpackage>
     <subpackage name="testscreen">
-        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|setup|settings|dictionary|thirdparty)" regex="true"/>
+        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|setup|settings|dictionary|backup|thirdparty)" regex="true"/>
     </subpackage>
     <subpackage name="setup">
-        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|testscreen|settings|dictionary|thirdparty)" regex="true"/>
+        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|testscreen|settings|dictionary|backup|thirdparty)" regex="true"/>
     </subpackage>
     <subpackage name="settings">
-        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|testscreen|setup|dictionary|thirdparty)" regex="true"/>
+        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|testscreen|setup|dictionary|backup|thirdparty)" regex="true"/>
     </subpackage>
 
     <subpackage name="dictionary">
-        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|testscreen|setup|settings|thirdparty)" regex="true"/>
+        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|testscreen|setup|settings|backup|thirdparty)" regex="true"/>
+    </subpackage>
+
+    <subpackage name="backup">
+        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|testscreen|setup|settings|dictionary|thirdparty)" regex="true"/>
     </subpackage>
 
     <subpackage name="devicecheck">
-        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|testscreen|setup|settings|dictionary|thirdparty)" regex="true"/>
+        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|testscreen|setup|settings|dictionary|backup|thirdparty)" regex="true"/>
     </subpackage>
 
     <subpackage name="ui">
-        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|testscreen|setup|settings|dictionary|thirdparty)" regex="true"/>
+        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|testscreen|setup|settings|dictionary|backup|thirdparty)" regex="true"/>
     </subpackage>
 
     <subpackage name="backend">
-        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|testscreen|setup|settings|dictionary|ui)" regex="true"/>
+        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|testscreen|setup|settings|dictionary|backup|ui)" regex="true"/>
         <disallow class="com.whisperonnx.R"/>
         <disallow pkg="android\.(widget|view|app)" regex="true"/>
         <disallow pkg="androidx.appcompat"/>
         <disallow pkg="com.google.android.material"/>
     </subpackage>
     <subpackage name="recording">
-        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|testscreen|setup|settings|dictionary|ui|thirdparty)" regex="true"/>
+        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|testscreen|setup|settings|dictionary|backup|ui|thirdparty)" regex="true"/>
         <disallow class="com.whisperonnx.R"/>
         <disallow pkg="android\.(widget|view|app)" regex="true"/>
         <disallow pkg="androidx.appcompat"/>
         <disallow pkg="com.google.android.material"/>
     </subpackage>
     <subpackage name="endpoint">
-        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|testscreen|setup|settings|dictionary|ui|thirdparty)" regex="true"/>
+        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|testscreen|setup|settings|dictionary|backup|ui|thirdparty)" regex="true"/>
         <disallow class="com.whisperonnx.R"/>
         <disallow pkg="android\.(widget|view|app)" regex="true"/>
         <disallow pkg="androidx.appcompat"/>

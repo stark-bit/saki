@@ -53,6 +53,7 @@ The keyboard (`KeyboardService`) has a **top row** and a **bottom row**.
 | **Quick record widget** | A home screen widget with one mic button that starts and stops quick record for one endpoint, chosen when it's placed. Shows the endpoint's number and name; lit while recording for it. Place one per endpoint. | "Quick record" | `QuickRecordWidgetProvider`, `QuickRecordWidgetConfigActivity` | `quickRecordWidget_<id>` | |
 | **Digital assistant** | Chato chosen as Android's default digital assistant app, so the assistant gesture (e.g. holding the power button) starts and stops quick record. | "Use as digital assistant" | `QuickRecordActivity` (`ACTION_ASSIST`) | | assistant mode |
 | **Dictionary** | A list of entries, each replacing a spoken word or phrase with what should be written, e.g. "dash" with "-". Applied to every transcription before it is typed or sent. Ignores case and matches whole words; the longer entry wins. | "Dictionary" | `backend.Dictionary`, `prefs.DictionaryEntry` | `dictionary` (JSON) | replacements, autocorrect |
+| **Settings backup** | A JSON file with every setting and the dictionary, including the server API key and endpoint headers. Leaves out models, widget endpoints and the star prompt. | "Export settings", "Import settings" | `Prefs.exportSettings`, `Prefs.importSettings` | | config file, profile |
 
 "Server" always means the transcription backend. "Endpoint" always means a send target URL.
 The server's address is the **Server URL**, never "endpoint URL", even though its pref key is
@@ -64,8 +65,9 @@ The server's address is the **Server URL**, never "endpoint URL", even though it
 |---|---|---|---|---|
 | **Test screen** | Pick a backend, record, see the text and the time taken. Opens from the launcher and from Settings. | "Test transcription" (Settings row) | `TestScreenActivity`, `activity_main.xml` | main screen |
 | **Setup screen** | Opens when a model on the phone is needed but missing. Offers the model download or the server. | "Set up Chato" | `SetupActivity`, `activity_download.xml` | download screen |
-| **Settings** | Backend, server, endpoints, quick record, auto mode silence, Bluetooth, and the row that opens the dictionary screen. | "Settings" | `SettingsActivity` | preferences |
+| **Settings** | Backend, server, endpoints, quick record, auto mode silence, Bluetooth, and the rows that open the dictionary screen and the backup screen. | "Settings" | `SettingsActivity` | preferences |
 | **Dictionary screen** | Add, edit and delete dictionary entries, as spoken/written pairs. Saves as you type. Opens from Settings. | "Dictionary" | `DictionaryActivity`, `activity_dictionary.xml` | word list |
+| **Backup screen** | Exports the settings and dictionary to a settings backup, or imports one, replacing them. Opens from Settings. | "Back up settings" | `BackupActivity`, `activity_backup.xml` | sync |
 | **Device check screen** | Debug builds only: a text field that `make device-check` types into. | "Device check field" | `DeviceCheckActivity` (in `src/debug`) | test app |
 | **System voice input** | Chato as Android's speech recognizer for other apps. | | `VoiceInputService`, `VoiceInputActivity` | |
 

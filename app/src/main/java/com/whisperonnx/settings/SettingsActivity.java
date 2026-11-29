@@ -19,6 +19,8 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
@@ -44,6 +46,10 @@ public class SettingsActivity extends AppCompatActivity {
     private final ModelInstaller modelInstaller = new ModelInstaller(this);
     private CompoundButton modeBluetooth;
     private RangeSlider minSilence;
+    private final ActivityResultLauncher<Intent> openBackup =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() == RESULT_OK) recreate();
+            });
 
     @SuppressLint("ClickableViewAccessibility")
     @Override
@@ -70,6 +76,8 @@ public class SettingsActivity extends AppCompatActivity {
         findViewById(R.id.row_test_transcription)
                 .setOnClickListener(v -> Components.open(this, Components.TEST_SCREEN));
         findViewById(R.id.row_dictionary).setOnClickListener(v -> Components.open(this, Components.DICTIONARY));
+        findViewById(R.id.row_backup)
+                .setOnClickListener(v -> openBackup.launch(Components.intent(this, Components.BACKUP)));
 
         Spinner spinnerBackendType = findViewById(R.id.spinner_backend_type);
         LinearLayout layoutOpenaiSettings = findViewById(R.id.layout_openai_settings);

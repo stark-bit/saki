@@ -23,7 +23,15 @@ import org.junit.Test;
 public class ArchitectureTest {
     private static final String ROOT = "com.whisperonnx";
     private static final List<String> FEATURES = Arrays.asList(
-            "keyboard", "quickrecord", "voiceinput", "testscreen", "setup", "settings", "dictionary", "devicecheck");
+            "keyboard",
+            "quickrecord",
+            "voiceinput",
+            "testscreen",
+            "setup",
+            "settings",
+            "dictionary",
+            "backup",
+            "devicecheck");
     private static final String[] CORE = {
         ROOT + ".backend..", ROOT + ".recording..", ROOT + ".endpoint..", ROOT + ".prefs.."
     };

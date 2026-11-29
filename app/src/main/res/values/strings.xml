@@ -52,6 +52,20 @@
     <string name="dictionary_written">Written</string>
     <string name="dictionary_add">Add entry</string>
     <string name="dictionary_delete">Delete entry</string>
+    <string name="settings_backup_title">Back up settings</string>
+    <string name="settings_backup_summary">Export your settings to a file, or import them</string>
+    <string name="backup_help">Export saves your settings and dictionary to a file, so you can import them on another phone or after a reinstall. The file holds the server API key and the endpoint headers as plain text, so keep it private. Models and home screen widgets aren’t included.</string>
+    <string name="backup_export">Export settings</string>
+    <string name="backup_import">Import settings</string>
+    <string name="backup_file_name" translatable="false">chato-settings.json</string>
+    <string name="backup_import_confirm_title">Replace your settings?</string>
+    <string name="backup_import_confirm_message">Importing replaces your current settings and dictionary with the ones in the file.</string>
+    <string name="backup_import_choose">Choose file</string>
+    <string name="backup_exported">Settings exported</string>
+    <string name="backup_export_failed">Couldn’t write the file</string>
+    <string name="backup_imported">Settings imported</string>
+    <string name="backup_import_unreadable">Couldn’t read the file</string>
+    <string name="backup_import_invalid">That file isn’t a settings backup</string>
     <string name="test_append">Append</string>
     <string name="append_summary">Keep earlier results and add new text after them</string>
     <string name="test_result">Result</string>

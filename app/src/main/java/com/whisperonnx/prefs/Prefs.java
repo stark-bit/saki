@@ -4,7 +4,11 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import androidx.preference.PreferenceManager;
 import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.regex.Pattern;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -34,6 +38,25 @@ public final class Prefs {
     private static final String ASK_FOR_STAR = "askForStar";
     private static final String STAR_VERSION_CODE = "versionCode";
     private static final String DICTIONARY = "dictionary";
+    private static final int BACKUP_VERSION = 1;
+    private static final Pattern ENDPOINT_KEY = Pattern.compile("endpoint[1-9][0-9]*_(name|url|headers|body|combine)");
+    private static final Map<String, Class<?>> BACKED_UP = new LinkedHashMap<>();
+
+    static {
+        BACKED_UP.put(BACKEND_TYPE, String.class);
+        BACKED_UP.put(LOCAL_ENGINE, String.class);
+        BACKED_UP.put(SERVER_URL, String.class);
+        BACKED_UP.put(SERVER_API_KEY, String.class);
+        BACKED_UP.put(SERVER_MODEL, String.class);
+        BACKED_UP.put(MODE_AUTO, Boolean.class);
+        BACKED_UP.put(PAUSE_OTHER_AUDIO, Boolean.class);
+        BACKED_UP.put(TOOLBAR_EXPANDED, Boolean.class);
+        BACKED_UP.put(SEND_TARGET, Integer.class);
+        BACKED_UP.put(BLUETOOTH, Boolean.class);
+        BACKED_UP.put(SILENCE_MS, Integer.class);
+        BACKED_UP.put(QUICK_RECORD_ENDPOINT, Integer.class);
+        BACKED_UP.put(DICTIONARY, JSONArray.class);
+    }
 
     public enum EndpointField {
         NAME("name", ""),
@@ -225,6 +248,85 @@ public final class Prefs {
             throw new IllegalStateException(e);
         }
         putString(DICTIONARY, stored.toString());
+    }
+
+    public String exportSettings() {
+        JSONObject settings = new JSONObject();
+        try {
+            for (String key : BACKED_UP.keySet()) {
+                if (sp.contains(key))
+                    settings.put(
+                            key,
+                            DICTIONARY.equals(key)
+                                    ? dictionaryJson()
+                                    : sp.getAll().get(key));
+            }
+            for (Map.Entry<String, ?> entry : sp.getAll().entrySet()) {
+                if (ENDPOINT_KEY.matcher(entry.getKey()).matches()) settings.put(entry.getKey(), entry.getValue());
+            }
+            return new JSONObject()
+                    .put("version", BACKUP_VERSION)
+                    .put("settings", settings)
+                    .toString(2);
+        } catch (JSONException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    public void importSettings(String backup) throws JSONException {
+        JSONObject root = new JSONObject(backup);
+        if (root.optInt("version") != BACKUP_VERSION) throw new JSONException("unknown version");
+        JSONObject settings = root.getJSONObject("settings");
+        SharedPreferences.Editor e = sp.edit();
+        for (String key : sp.getAll().keySet()) {
+            if (isBackedUp(key)) e.remove(key);
+        }
+        for (Iterator<String> keys = settings.keys(); keys.hasNext(); ) {
+            String key = keys.next();
+            if (!isBackedUp(key)) continue;
+            Object value = settings.get(key);
+            if (!expectedType(key).isInstance(value)) throw new JSONException(key + " has the wrong type");
+            put(e, key, value);
+        }
+        e.apply();
+    }
+
+    private static void put(SharedPreferences.Editor e, String key, Object value) throws JSONException {
+        if (value instanceof Boolean) {
+            e.putBoolean(key, (Boolean) value);
+            return;
+        }
+        if (value instanceof Integer) {
+            e.putInt(key, (Integer) value);
+            return;
+        }
+        if (value instanceof JSONArray) {
+            e.putString(key, checkedDictionary((JSONArray) value));
+            return;
+        }
+        e.putString(key, (String) value);
+    }
+
+    private static boolean isBackedUp(String key) {
+        return BACKED_UP.containsKey(key) || ENDPOINT_KEY.matcher(key).matches();
+    }
+
+    private static Class<?> expectedType(String key) {
+        if (BACKED_UP.containsKey(key)) return BACKED_UP.get(key);
+        return key.endsWith("_combine") ? Boolean.class : String.class;
+    }
+
+    private JSONArray dictionaryJson() throws JSONException {
+        return new JSONArray(sp.getString(DICTIONARY, "[]"));
+    }
+
+    private static String checkedDictionary(JSONArray entries) throws JSONException {
+        for (int i = 0; i < entries.length(); i++) {
+            JSONObject entry = entries.getJSONObject(i);
+            entry.getString("spoken");
+            entry.getString("written");
+        }
+        return entries.toString();
     }
 
     private static String widgetKey(int widgetId) {
