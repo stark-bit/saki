@@ -1,4 +1,4 @@
-# Chato
+# Saki
 
 <img src="fastlane/metadata/android/en-US/images/icon.png" width="96"/>
 
@@ -6,7 +6,7 @@ A voice keyboard for Android. Hold the mic, speak, and the text lands at the cur
 or is POSTed to a URL you choose. Transcription runs on the phone (Whisper or NVIDIA Parakeet)
 or on any OpenAI-compatible server.
 
-Chato is a fork of [Whisper+](https://github.com/woheller69/whisperIMEplus) by woheller69.
+Saki is a fork of [Whisper+](https://github.com/woheller69/whisperIMEplus) by woheller69.
 It is English-only, and the keyboard was rebuilt around dictating notes.
 
 <img src="docs/screenshots/test-screen.jpg" height="500"/> <img src="docs/screenshots/test-screen-long.jpg" height="500"/>
@@ -92,8 +92,8 @@ Example: append each dictation as a bullet to a note by replacing a marker in it
 
 ### Quick record
 Record without opening the keyboard: up to 30 s, then the text is sent to an endpoint.
-- **Widget:** add the Chato *Quick record* widget to the home screen and pick its endpoint. Place one for each endpoint; each shows its endpoint's number and name. Tap to start, tap again to stop early. It's lit while recording. To change a widget's endpoint, long-press it and choose its settings (Android 12+, if your launcher supports it).
-- **Assistant gesture:** in Settings, tap **Use as digital assistant** and choose Chato as the default digital assistant app. The phone's assistant gesture (for example holding the power button, or swiping up from a bottom corner) then starts and stops quick record, sending to the endpoint chosen under **Quick record** in Settings. This replaces your current assistant.
+- **Widget:** add the Saki *Quick record* widget to the home screen and pick its endpoint. Place one for each endpoint; each shows its endpoint's number and name. Tap to start, tap again to stop early. It's lit while recording. To change a widget's endpoint, long-press it and choose its settings (Android 12+, if your launcher supports it).
+- **Assistant gesture:** in Settings, tap **Use as digital assistant** and choose Saki as the default digital assistant app. The phone's assistant gesture (for example holding the power button, or swiping up from a bottom corner) then starts and stops quick record, sending to the endpoint chosen under **Quick record** in Settings. This replaces your current assistant.
 
 A notification shows while it records and sends, with a Stop button. The result ("Sent to …" or the error) appears as a toast; if sending fails, the text is copied to the clipboard.
 
@@ -110,15 +110,17 @@ The names used for keys, modes and screens are listed in the [glossary](docs/GLO
 
 ## Install
 
-**Download:** get the APK from [Releases](https://github.com/stark-bit/whisperIMEplus/releases) and open it on the phone (allow installing from your browser or file manager when asked). Arm64 phones only, Android 9 or newer.
+**Download:** get the APK from [Releases](https://github.com/stark-bit/saki/releases) and open it on the phone (allow installing from your browser or file manager when asked). Arm64 phones only, Android 9 or newer.
 
-The package name is `dev.starkbit.chato`, so it installs alongside the original Whisper+ from F-Droid.
+The package name is `dev.starkbit.saki`, so it installs alongside the original Whisper+ from F-Droid.
+
+**Coming from Chato?** Saki was called Chato up to version 1.10, with the package name `dev.starkbit.chato`. Saki installs as a separate app. To keep your settings, use **Settings › Back up settings › Export settings** in Chato, then **Import settings** in Saki, and uninstall Chato.
 
 **Or build it yourself** (see [Building](#building)).
 
 ## Setup
 
-1. Open **Chato** and allow the microphone. The setup screen asks where your speech should be transcribed:
+1. Open **Saki** and allow the microphone. The setup screen asks where your speech should be transcribed:
    - **Parakeet (recommended):** downloads the model in the app (661 MB, Wi-Fi recommended).
    - **Whisper small:** downloads the model in the app (243 MB).
    - **OpenAI-compatible server:** opens Settings to set the server URL, API key and model. Plain `http://` works for servers on your own network.
@@ -126,15 +128,15 @@ The package name is `dev.starkbit.chato`, so it installs alongside the original 
 
    Downloads are checked against a SHA-256 checksum and resume if interrupted.
 2. Hold the mic and speak to check it works. You can switch backends at the top of this screen or in Settings.
-3. Enable **Chato** as a keyboard in Android settings (*System › Keyboard › On-screen keyboard*, the name varies by phone).
+3. Enable **Saki** as a keyboard in Android settings (*System › Keyboard › On-screen keyboard*, the name varies by phone).
 4. Optional: set up endpoints in **Settings** to send dictation to a URL instead of typing it.
 
-In any text field, switch to Chato with your keyboard's switch key. The keyboard key next to the mic switches back. Some keyboards, e.g. HeliBoard, can open Chato from their mic key.
+In any text field, switch to Saki with your keyboard's switch key. The keyboard key next to the mic switches back. Some keyboards, e.g. HeliBoard, can open Saki from their mic key.
 
 To use it as system voice input: *System › Languages › Speech › Voice input*. If it does not appear in that list:
 
 ```
-adb shell settings put secure voice_recognition_service dev.starkbit.chato/com.whisperonnx.WhisperRecognitionService
+adb shell settings put secure voice_recognition_service dev.starkbit.saki/com.whisperonnx.WhisperRecognitionService
 ```
 
 ## Building
@@ -145,8 +147,8 @@ You need:
 - `make` and `adb` for the shortcuts below. Plain `./gradlew assembleDebug` also works.
 
 ```
-git clone https://github.com/stark-bit/whisperIMEplus.git
-cd whisperIMEplus
+git clone https://github.com/stark-bit/saki.git
+cd saki
 make run       # build the debug APK and install it on the connected phone (USB debugging on)
 ```
 
@@ -167,10 +169,10 @@ A debug build and a release build are signed with different keys and can't repla
 **Release signing.** `make release` signs with the key named in `~/.gradle/gradle.properties`:
 
 ```
-CHATO_KEYSTORE=/path/to/release.jks
-CHATO_KEYSTORE_PASSWORD=…
-CHATO_KEY_ALIAS=…
-CHATO_KEY_PASSWORD=…
+SAKI_KEYSTORE=/path/to/release.jks
+SAKI_KEYSTORE_PASSWORD=…
+SAKI_KEY_ALIAS=…
+SAKI_KEY_PASSWORD=…
 ```
 
 Without these properties the release APK is built unsigned. Android won't install an unsigned APK until you sign it yourself.

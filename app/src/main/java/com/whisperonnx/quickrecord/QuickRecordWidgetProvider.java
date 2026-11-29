@@ -59,7 +59,7 @@ public class QuickRecordWidgetProvider extends AppWidgetProvider {
 
         // External: PendingIntents that differ only in extras are the same one, so each widget gets its own data URI
         Intent toggle = new Intent(context, QuickRecordActivity.class)
-                .setData(Uri.parse("chato://quick-record/" + widgetId))
+                .setData(Uri.parse("saki://quick-record/" + widgetId))
                 .putExtra(QuickRecordService.EXTRA_ENDPOINT, chosen);
         v.setOnClickPendingIntent(
                 R.id.widget_quick_record_root,

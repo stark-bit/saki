@@ -34,7 +34,7 @@ import com.whisperonnx.ui.HapticFeedback;
 import com.whisperonnx.ui.Labels;
 
 public class QuickRecordService extends Service {
-    public static final String ACTION_TOGGLE = "dev.starkbit.chato.action.QUICK_RECORD_TOGGLE";
+    public static final String ACTION_TOGGLE = "dev.starkbit.saki.action.QUICK_RECORD_TOGGLE";
     public static final String EXTRA_ENDPOINT = "endpoint";
     static final int MAX_MS = 30_000;
 

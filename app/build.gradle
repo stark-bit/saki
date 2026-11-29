@@ -17,7 +17,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "dev.starkbit.chato"  // External: a different ID from upstream Whisper+, so both can be installed
+        applicationId "dev.starkbit.saki"  // External: a different ID from upstream Whisper+, so both can be installed
         minSdk = 28
         targetSdk = 35
         versionCode = 20
@@ -34,11 +34,11 @@ android {
     // External: release signing comes from ~/.gradle/gradle.properties, outside the repo
     signingConfigs {
         release {
-            if (project.hasProperty('CHATO_KEYSTORE')) {
-                storeFile = file(CHATO_KEYSTORE)
-                storePassword = CHATO_KEYSTORE_PASSWORD
-                keyAlias = CHATO_KEY_ALIAS
-                keyPassword = CHATO_KEY_PASSWORD
+            if (project.hasProperty('SAKI_KEYSTORE')) {
+                storeFile = file(SAKI_KEYSTORE)
+                storePassword = SAKI_KEYSTORE_PASSWORD
+                keyAlias = SAKI_KEY_ALIAS
+                keyPassword = SAKI_KEY_PASSWORD
             }
         }
     }
@@ -51,7 +51,7 @@ android {
             }
         }
         release {
-            if (project.hasProperty('CHATO_KEYSTORE')) signingConfig = signingConfigs.release
+            if (project.hasProperty('SAKI_KEYSTORE')) signingConfig = signingConfigs.release
             minifyEnabled = false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             ndk {

@@ -1,8 +1,10 @@
 # Glossary
 
-The names used for Chato's features, keys and screens. UI text, the README, code comments and
+The names used for Saki's features, keys and screens. UI text, the README, code comments and
 commit messages use these terms. When a name changes, change it here first, then in
 `app/src/main/res/values/strings.xml`.
+
+The app was called Chato up to version 1.10. Don't use the old name.
 
 - **UI label**: what the user sees, from `strings.xml`. "a11y" marks the label TalkBack reads out for an icon key.
 - **Code**: the class, view ID or constant.
@@ -51,7 +53,7 @@ The keyboard (`KeyboardService`) has a **top row** and a **bottom row**.
 | **Body template** | The POST body, with `{{text}}`, `{{text_raw}}`, `{{timestamp}}` and `{{name}}` placeholders. | "Body template" | `EndpointSender` | `endpointN_body` | payload |
 | **Quick record** | Records up to 30 s without the keyboard, then sends the text to an endpoint: the widget's own, or the one chosen in Settings for the assistant gesture. Started and stopped by the quick record widget or the digital assistant gesture. A notification shows while it runs. | "Quick record" | `QuickRecordService`, `QuickRecordActivity` | `quickRecordEndpoint` (1 or 2) | voice memo, background recording |
 | **Quick record widget** | A home screen widget with one mic button that starts and stops quick record for one endpoint, chosen when it's placed. Shows the endpoint's number and name; lit while recording for it. Place one per endpoint. | "Quick record" | `QuickRecordWidgetProvider`, `QuickRecordWidgetConfigActivity` | `quickRecordWidget_<id>` | |
-| **Digital assistant** | Chato chosen as Android's default digital assistant app, so the assistant gesture (e.g. holding the power button) starts and stops quick record. | "Use as digital assistant" | `QuickRecordActivity` (`ACTION_ASSIST`) | | assistant mode |
+| **Digital assistant** | Saki chosen as Android's default digital assistant app, so the assistant gesture (e.g. holding the power button) starts and stops quick record. | "Use as digital assistant" | `QuickRecordActivity` (`ACTION_ASSIST`) | | assistant mode |
 | **Dictionary** | A list of entries, each replacing a spoken word or phrase with what should be written, e.g. "dash" with "-". Applied to every transcription before it is typed or sent. Ignores case and matches whole words; the longer entry wins. | "Dictionary" | `backend.Dictionary`, `prefs.DictionaryEntry` | `dictionary` (JSON) | replacements, autocorrect |
 | **Settings backup** | A JSON file with every setting and the dictionary, including the server API key and endpoint headers. Leaves out models, widget endpoints and the star prompt. | "Export settings", "Import settings" | `Prefs.exportSettings`, `Prefs.importSettings` | | config file, profile |
 
@@ -64,19 +66,19 @@ The server's address is the **Server URL**, never "endpoint URL", even though it
 | Term | Meaning | UI label | Code | Avoid |
 |---|---|---|---|---|
 | **Test screen** | Pick a backend, record, see the text and the time taken. Opens from the launcher and from Settings. | "Test transcription" (Settings row) | `TestScreenActivity`, `activity_main.xml` | main screen |
-| **Setup screen** | Opens when a model on the phone is needed but missing. Offers the model download or the server. | "Set up Chato" | `SetupActivity`, `activity_download.xml` | download screen |
+| **Setup screen** | Opens when a model on the phone is needed but missing. Offers the model download or the server. | "Set up Saki" | `SetupActivity`, `activity_download.xml` | download screen |
 | **Settings** | Backend, server, endpoints, quick record, auto mode silence, Bluetooth, and the rows that open the dictionary screen and the backup screen. | "Settings" | `SettingsActivity` | preferences |
 | **Dictionary screen** | Add, edit and delete dictionary entries, as spoken/written pairs. Saves as you type. Opens from Settings. | "Dictionary" | `DictionaryActivity`, `activity_dictionary.xml` | word list |
 | **Backup screen** | Exports the settings and dictionary to a settings backup, or imports one, replacing them. Opens from Settings. | "Back up settings" | `BackupActivity`, `activity_backup.xml` | sync |
 | **Device check screen** | Debug builds only: a text field that `make device-check` types into. | "Device check field" | `DeviceCheckActivity` (in `src/debug`) | test app |
-| **System voice input** | Chato as Android's speech recognizer for other apps. | | `VoiceInputService`, `VoiceInputActivity` | |
+| **System voice input** | Saki as Android's speech recognizer for other apps. | | `VoiceInputService`, `VoiceInputActivity` | |
 
 ## Code names that don't match the terms
 
 Kept to avoid churn, and so stored settings keep working:
 
 - The `Whisper` class runs whichever backend is selected, including Parakeet and the server.
-- The Java package is `com.whisperonnx`; the app ID is `dev.starkbit.chato`. Each feature has its own
+- The Java package is `com.whisperonnx`; the app ID is `dev.starkbit.saki`. Each feature has its own
   package.
 - Android stores some old class names, so they stay registered as aliases or empty classes in
   `com.whisperonnx`. `ComponentsTest` lists them.

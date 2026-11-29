@@ -9,7 +9,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PKG = "dev.starkbit.chato.debug"
+PKG = "dev.starkbit.saki.debug"
 PORT = 8765
 SERVER = f"http://127.0.0.1:{PORT}"
 TRANSCRIPT = "check one two"
@@ -427,9 +427,9 @@ def install(apk):
     installed = shell(f"pm path {PKG} | head -1 | cut -d: -f2", check=False).strip()
     if installed and local in shell(f"sha256sum {installed}", check=False):
         return
-    adb("push", apk, "/data/local/tmp/chato-check.apk")
-    shell("pm install -r -g /data/local/tmp/chato-check.apk")
-    shell("rm /data/local/tmp/chato-check.apk")
+    adb("push", apk, "/data/local/tmp/saki-check.apk")
+    shell("pm install -r -g /data/local/tmp/saki-check.apk")
+    shell("rm /data/local/tmp/saki-check.apk")
 
 
 def setup():

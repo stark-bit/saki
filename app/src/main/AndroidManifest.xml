@@ -124,7 +124,7 @@
             android:exported="false" />
 
         <activity android:name=".quickrecord.QuickRecordActivity"
-            android:theme="@style/Theme.Chato.Invisible"
+            android:theme="@style/Theme.Saki.Invisible"
             android:label="@string/quick_record"
             android:taskAffinity=""
             android:excludeFromRecents="true"
@@ -146,7 +146,7 @@
             android:foregroundServiceType="microphone" />
 
         <activity android:name=".quickrecord.QuickRecordWidgetConfigActivity"
-            android:theme="@style/Theme.Chato.Dialog"
+            android:theme="@style/Theme.Saki.Dialog"
             android:excludeFromRecents="true"
             android:exported="true">
             <intent-filter>

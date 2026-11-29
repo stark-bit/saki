@@ -5,7 +5,7 @@ ADB      := $(or $(shell which adb 2>/dev/null),$(SDK_DIR)/platform-tools/adb)
 GRADLEW  := ./gradlew
 APK      := app/build/outputs/apk/debug/app-debug.apk
 TEST_APK := app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
-PACKAGE  := dev.starkbit.chato
+PACKAGE  := dev.starkbit.saki
 DEBUG_PACKAGE := $(PACKAGE).debug
 
 # External: adb lists ready phones as "device", others as "offline" or "unauthorized"
@@ -70,8 +70,8 @@ VERSION := $(shell grep -m1 versionName app/build.gradle | sed -E 's/.*"(.*)".*/
 release: ## Build signed release APK (arm64) into dist/
 	$(GRADLEW) assembleRelease
 	mkdir -p dist
-	cp app/build/outputs/apk/release/app-release.apk dist/chato-$(VERSION).apk
-	@echo "$(GREEN)dist/chato-$(VERSION).apk$(NC)"
+	cp app/build/outputs/apk/release/app-release.apk dist/saki-$(VERSION).apk
+	@echo "$(GREEN)dist/saki-$(VERSION).apk$(NC)"
 
 clean: ## Remove build artifacts
 	@echo "$(CYAN)Cleaning...$(NC)"
