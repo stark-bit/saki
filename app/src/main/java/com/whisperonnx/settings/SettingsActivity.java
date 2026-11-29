@@ -48,7 +48,7 @@ public class SettingsActivity extends AppCompatActivity {
     private RangeSlider minSilence;
     private final ActivityResultLauncher<Intent> openBackup =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
-                if (result.getResultCode() == RESULT_OK) recreate();
+                if (result.getResultCode() == RESULT_OK) reopenWithoutSavedFields();
             });
 
     @SuppressLint("ClickableViewAccessibility")
@@ -238,6 +238,11 @@ public class SettingsActivity extends AppCompatActivity {
             return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    private void reopenWithoutSavedFields() {
+        finish();
+        Components.open(this, Components.SETTINGS);
     }
 
     private void saveOpenaiConfig() {
