@@ -2,12 +2,15 @@
 
 <img src="fastlane/metadata/android/en-US/images/icon.png" width="96"/>
 
-A voice keyboard for Android. Hold the mic, speak, and the text lands at the cursor
-or is POSTed to a URL you choose. Transcription runs on the phone (Whisper or NVIDIA Parakeet)
-or on any OpenAI-compatible server.
+**Say it, and it's sent.**
 
-Saki is a fork of [Whisper+](https://github.com/woheller69/whisperIMEplus) by woheller69.
-It is English-only, and the keyboard was rebuilt around dictating notes.
+Saki turns your voice into input on Android. Hold the mic and speak: the text is typed at the
+cursor, or sent as a POST request to an endpoint you choose, such as a notes app, a home server
+or an automation. Quick record sends to an endpoint straight from a home screen widget or the
+assistant gesture, without opening the keyboard.
+
+Transcription runs on the phone (NVIDIA Parakeet or Whisper, offline) or on any
+OpenAI-compatible server. English only. *Saki* is Latvian for "say!".
 
 <img src="docs/screenshots/test-screen.jpg" height="500"/> <img src="docs/screenshots/test-screen-long.jpg" height="500"/>
 
@@ -179,7 +182,7 @@ Without these properties the release APK is built unsigned. Android won't instal
 
 ## License
 
-GPLv3, © woheller69. Fork changes are under the same license.
+GPLv3, © woheller69. Saki is a fork of [Whisper+](https://github.com/woheller69/whisperIMEplus) by woheller69, and its changes are under the same license.
 - Based on [whisperIME](https://github.com/woheller69/whisperIME) (MIT).
 - Uses code and the Whisper ONNX models from [RTranslator](https://github.com/niedev/RTranslator).
 - Uses code from [Whisper-Android](https://github.com/vilassn/whisper_android) (MIT).
