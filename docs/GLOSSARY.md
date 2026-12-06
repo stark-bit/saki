@@ -14,10 +14,10 @@ The app was called Chato up to version 1.10. Don't use the old name.
 
 | Term | Meaning | UI label | Code | Stored as | Avoid |
 |---|---|---|---|---|---|
-| **Backend** | Where speech is turned into text: one of the three below. | "Transcription backend" | `Backends` | `backend_type` + `local_engine` | engine, mode |
+| **Backend** | Where speech is turned into text: one of the three below. | "Transcription backend" | `Backends`, `Transcriber` | `backend_type` + `local_engine` | engine, mode |
 | **Parakeet** | NVIDIA Parakeet TDT 0.6B v2, int8 ONNX, runs on the phone. The recommended backend. | "Parakeet (recommended)" | `Backends.PARAKEET`, `ParakeetRecognizer` | `backend_type=local`, `local_engine=parakeet` | experimental |
 | **Whisper small** | OpenAI Whisper small, int8 ONNX, runs on the phone. | "Whisper small" | `Backends.WHISPER`, `WhisperModel` | `backend_type=local`, `local_engine=whisper` | Whisper+ (the upstream app) |
-| **Server** | Any OpenAI-compatible `/v1/audio/transcriptions` server, including self-hosted ones. | "OpenAI-compatible server" | `Backends.REMOTE`, `OpenAITranscriber` | `backend_type=openai`, `openai_endpoint`, `openai_api_key`, `openai_model` | cloud, remote, OpenAI API |
+| **Server** | Any OpenAI-compatible `/v1/audio/transcriptions` server, including self-hosted ones. | "OpenAI-compatible server" | `Backends.REMOTE`, `ServerTranscriber` | `backend_type=openai`, `openai_endpoint`, `openai_api_key`, `openai_model` | cloud, remote, OpenAI API |
 | **On the phone** | Parakeet or Whisper small, as opposed to the server. | "On this phone" | `BACKEND_LOCAL` | `backend_type=local` | local (in UI text), on device, offline |
 | **Model download** | The in-app download of Parakeet or Whisper small, checked against SHA-256 and resumable. | "Download Parakeet?" | `ModelInstaller`, `ModelDownloader` | | install (except for the zip option) |
 
@@ -73,14 +73,15 @@ The server's address is the **Server URL**, never "endpoint URL", even though it
 | **Device check screen** | Debug builds only: a text field that `make device-check` types into. | "Device check field" | `DeviceCheckActivity` (in `src/debug`) | test app |
 | **System voice input** | Saki as Android's speech recognizer for other apps. When an app's mic button opens it, a dialog starts listening straight away and returns the text to the app when you pause or tap the mic. | | `VoiceInputService`, `VoiceInputActivity` | |
 
+## Names Android stores
+
+Android remembers the keyboard, system voice input, the launcher icon, the digital assistant and placed widgets by
+class name. Those names are aliases or empty classes in `dev.starkbit.saki`, so code can move without turning them
+off. `ComponentsTest` lists them.
+
 ## Code names that don't match the terms
 
 Kept to avoid churn, and so stored settings keep working:
 
-- The `Whisper` class runs whichever backend is selected, including Parakeet and the server.
-- The Java package is `com.whisperonnx`; the app ID is `dev.starkbit.saki`. Each feature has its own
-  package.
-- Android stores some old class names, so they stay registered as aliases or empty classes in
-  `com.whisperonnx`. `ComponentsTest` lists them.
 - `backend_type=openai` and the `openai_*` keys mean the server, whatever software runs it.
 - `activity_main.xml` is the test screen; `activity_download.xml` is the setup screen.

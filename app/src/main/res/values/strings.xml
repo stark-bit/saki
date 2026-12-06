@@ -43,7 +43,7 @@
     <string name="voice_input_listening">Listening…</string>
     <string name="settings">Settings</string>
     <string name="settings_general">General</string>
-    <string name="whisper_test" translatable="false">Saki</string>
+    <string name="test_screen_label" translatable="false">Saki</string>
     <string name="settings_test_title">Test transcription</string>
     <string name="settings_test_summary">Record and see the text from the current backend</string>
     <string name="settings_dictionary_title">Dictionary</string>

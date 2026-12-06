@@ -2,10 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application>
         <activity
-            android:name="com.whisperonnx.devicecheck.DeviceCheckActivity"
+            android:name="dev.starkbit.saki.devicecheck.DeviceCheckActivity"
             android:exported="true"
             android:launchMode="singleTop"
-            android:theme="@style/Theme.Whisper.Settings"
+            android:theme="@style/Theme.Saki"
             android:windowSoftInputMode="stateAlwaysVisible" />
     </application>
 </manifest>

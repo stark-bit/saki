@@ -1,72 +1,72 @@
 <?xml version="1.0"?>
 <!DOCTYPE import-control PUBLIC "-//Checkstyle//DTD ImportControl Configuration 1.4//EN"
         "https://checkstyle.org/dtds/import_control_1_4.dtd">
-<import-control pkg="com.whisperonnx" strategyOnMismatch="allowed">
+<import-control pkg="dev.starkbit.saki" strategyOnMismatch="allowed">
 
     <subpackage name="keyboard">
-        <disallow pkg="com\.whisperonnx\.(quickrecord|voiceinput|testscreen|setup|settings|dictionary|backup|thirdparty)" regex="true"/>
+        <disallow pkg="dev\.starkbit\.saki\.(quickrecord|voiceinput|testscreen|setup|settings|dictionary|backup|thirdparty)" regex="true"/>
     </subpackage>
     <subpackage name="quickrecord">
-        <disallow pkg="com\.whisperonnx\.(keyboard|voiceinput|testscreen|setup|settings|dictionary|backup|thirdparty)" regex="true"/>
+        <disallow pkg="dev\.starkbit\.saki\.(keyboard|voiceinput|testscreen|setup|settings|dictionary|backup|thirdparty)" regex="true"/>
     </subpackage>
     <subpackage name="voiceinput">
-        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|testscreen|setup|settings|dictionary|backup|thirdparty)" regex="true"/>
+        <disallow pkg="dev\.starkbit\.saki\.(keyboard|quickrecord|testscreen|setup|settings|dictionary|backup|thirdparty)" regex="true"/>
     </subpackage>
     <subpackage name="testscreen">
-        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|setup|settings|dictionary|backup|thirdparty)" regex="true"/>
+        <disallow pkg="dev\.starkbit\.saki\.(keyboard|quickrecord|voiceinput|setup|settings|dictionary|backup|thirdparty)" regex="true"/>
     </subpackage>
     <subpackage name="setup">
-        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|testscreen|settings|dictionary|backup|thirdparty)" regex="true"/>
+        <disallow pkg="dev\.starkbit\.saki\.(keyboard|quickrecord|voiceinput|testscreen|settings|dictionary|backup|thirdparty)" regex="true"/>
     </subpackage>
     <subpackage name="settings">
-        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|testscreen|setup|dictionary|backup|thirdparty)" regex="true"/>
+        <disallow pkg="dev\.starkbit\.saki\.(keyboard|quickrecord|voiceinput|testscreen|setup|dictionary|backup|thirdparty)" regex="true"/>
     </subpackage>
 
     <subpackage name="dictionary">
-        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|testscreen|setup|settings|backup|thirdparty)" regex="true"/>
+        <disallow pkg="dev\.starkbit\.saki\.(keyboard|quickrecord|voiceinput|testscreen|setup|settings|backup|thirdparty)" regex="true"/>
     </subpackage>
 
     <subpackage name="backup">
-        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|testscreen|setup|settings|dictionary|thirdparty)" regex="true"/>
+        <disallow pkg="dev\.starkbit\.saki\.(keyboard|quickrecord|voiceinput|testscreen|setup|settings|dictionary|thirdparty)" regex="true"/>
     </subpackage>
 
     <subpackage name="devicecheck">
-        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|testscreen|setup|settings|dictionary|backup|thirdparty)" regex="true"/>
+        <disallow pkg="dev\.starkbit\.saki\.(keyboard|quickrecord|voiceinput|testscreen|setup|settings|dictionary|backup|thirdparty)" regex="true"/>
     </subpackage>
 
     <subpackage name="ui">
-        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|testscreen|setup|settings|dictionary|backup|thirdparty)" regex="true"/>
+        <disallow pkg="dev\.starkbit\.saki\.(keyboard|quickrecord|voiceinput|testscreen|setup|settings|dictionary|backup|thirdparty)" regex="true"/>
     </subpackage>
 
     <subpackage name="backend">
-        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|testscreen|setup|settings|dictionary|backup|ui)" regex="true"/>
-        <disallow class="com.whisperonnx.R"/>
+        <disallow pkg="dev\.starkbit\.saki\.(keyboard|quickrecord|voiceinput|testscreen|setup|settings|dictionary|backup|ui)" regex="true"/>
+        <disallow class="dev.starkbit.saki.R"/>
         <disallow pkg="android\.(widget|view|app)" regex="true"/>
         <disallow pkg="androidx.appcompat"/>
         <disallow pkg="com.google.android.material"/>
     </subpackage>
     <subpackage name="recording">
-        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|testscreen|setup|settings|dictionary|backup|ui|thirdparty)" regex="true"/>
-        <disallow class="com.whisperonnx.R"/>
+        <disallow pkg="dev\.starkbit\.saki\.(keyboard|quickrecord|voiceinput|testscreen|setup|settings|dictionary|backup|ui|thirdparty)" regex="true"/>
+        <disallow class="dev.starkbit.saki.R"/>
         <disallow pkg="android\.(widget|view|app)" regex="true"/>
         <disallow pkg="androidx.appcompat"/>
         <disallow pkg="com.google.android.material"/>
     </subpackage>
     <subpackage name="endpoint">
-        <disallow pkg="com\.whisperonnx\.(keyboard|quickrecord|voiceinput|testscreen|setup|settings|dictionary|backup|ui|thirdparty)" regex="true"/>
-        <disallow class="com.whisperonnx.R"/>
+        <disallow pkg="dev\.starkbit\.saki\.(keyboard|quickrecord|voiceinput|testscreen|setup|settings|dictionary|backup|ui|thirdparty)" regex="true"/>
+        <disallow class="dev.starkbit.saki.R"/>
         <disallow pkg="android\.(widget|view|app)" regex="true"/>
         <disallow pkg="androidx.appcompat"/>
         <disallow pkg="com.google.android.material"/>
     </subpackage>
 
     <subpackage name="prefs">
-        <disallow pkg="com\.whisperonnx\.(?!prefs)\w+" regex="true"/>
-        <disallow class="com.whisperonnx.R"/>
+        <disallow pkg="dev\.starkbit\.saki\.(?!prefs)\w+" regex="true"/>
+        <disallow class="dev.starkbit.saki.R"/>
     </subpackage>
 
     <subpackage name="thirdparty">
-        <allow pkg="com.whisperonnx.thirdparty"/>
-        <disallow pkg="com.whisperonnx"/>
+        <allow pkg="dev.starkbit.saki.thirdparty"/>
+        <disallow pkg="dev.starkbit.saki"/>
     </subpackage>
 </import-control>

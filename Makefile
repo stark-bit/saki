@@ -22,7 +22,7 @@ NC     := \033[0m
 .PHONY: help device build install uninstall clean run test format check device-check push-parakeet bench release
 
 help: ## Show this help message
-	@echo "$(CYAN)WhisperIME+ Makefile$(NC)"
+	@echo "$(CYAN)Saki Makefile$(NC)"
 	@echo ""
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
 		sort | \
@@ -121,7 +121,7 @@ endif
 	$(ADB) -s $(DEVICE) shell mkdir -p $(DEBUG_FILES_DIR)/bench
 	$(ADB) -s $(DEVICE) shell rm -f $(DEBUG_FILES_DIR)/bench/results.txt
 	$(ADB) -s $(DEVICE) push $(BENCH_WAVS)/*.wav $(DEBUG_FILES_DIR)/bench/
-	$(ADB) -s $(DEVICE) shell am instrument -w -e class com.whisperonnx.backend.LocalEngineBenchmark \
+	$(ADB) -s $(DEVICE) shell am instrument -w -e class dev.starkbit.saki.backend.LocalEngineBenchmark \
 		$(DEBUG_PACKAGE).test/androidx.test.runner.AndroidJUnitRunner
 	@echo ""
 	@$(ADB) -s $(DEVICE) shell cat $(DEBUG_FILES_DIR)/bench/results.txt

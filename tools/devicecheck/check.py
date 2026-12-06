@@ -13,8 +13,8 @@ PKG = "dev.starkbit.saki.debug"
 PORT = 8765
 SERVER = f"http://127.0.0.1:{PORT}"
 TRANSCRIPT = "check one two"
-IME = f"{PKG}/com.whisperonnx.WhisperInputMethodService"
-CHECK_SCREEN = f"{PKG}/com.whisperonnx.devicecheck.DeviceCheckActivity"
+IME = f"{PKG}/dev.starkbit.saki.SakiKeyboard"
+CHECK_SCREEN = f"{PKG}/dev.starkbit.saki.devicecheck.DeviceCheckActivity"
 STATE_FILE = "device_check_state.json"
 PREFS = f"""<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
@@ -295,7 +295,7 @@ def check_quick_record():
     leave_check_screen()
     shell("input keyevent KEYCODE_HOME")
     server("/reset", b"")
-    start = f"am start -n {PKG}/com.whisperonnx.QuickRecordActivity --ei endpoint 1"
+    start = f"am start -n {PKG}/dev.starkbit.saki.QuickRecordActivity --ei endpoint 1"
     shell(start)
     time.sleep(1.2)
     shell(start)
@@ -355,7 +355,7 @@ def check_quick_record_error():
     server("/reset", b"")
     fail("/endpoint/1", code=503)
     since = now()
-    start = f"am start -n {PKG}/com.whisperonnx.QuickRecordActivity --ei endpoint 1"
+    start = f"am start -n {PKG}/dev.starkbit.saki.QuickRecordActivity --ei endpoint 1"
     shell(start)
     time.sleep(1.2)
     shell(start)
@@ -373,7 +373,7 @@ def check_voice_input():
     shell("input keyevent KEYCODE_HOME")
     server("/reset", b"")
     since = now()
-    shell(f"am start -a android.speech.action.RECOGNIZE_SPEECH -n {PKG}/com.whisperonnx.WhisperRecognizeActivity")
+    shell(f"am start -a android.speech.action.RECOGNIZE_SPEECH -n {PKG}/dev.starkbit.saki.SakiVoiceInputActivity")
     listening = label("voice_input_listening")
     wait("the voice input dialog to listen", lambda: (getattr(node("tv_status"), "get", lambda k: None)("text")) == listening)
     time.sleep(1.2)
@@ -385,7 +385,7 @@ def check_voice_input():
 
 def open_dictionary_screen():
     leave_check_screen()
-    shell(f"am start -n {PKG}/com.whisperonnx.settings.SettingsActivity --activity-clear-task")
+    shell(f"am start -n {PKG}/dev.starkbit.saki.settings.SettingsActivity --activity-clear-task")
     tap("row_dictionary")
 
 
@@ -419,7 +419,7 @@ def dismiss_notices():
 def check_test_screen():
     leave_check_screen()
     server("/reset", b"")
-    shell(f"am start -n {PKG}/com.whisperonnx.MainActivity")
+    shell(f"am start -n {PKG}/dev.starkbit.saki.MainActivity")
     wait("the test screen, after dismissing its first-run notices", dismiss_notices, 20)
     record()
     wait("the transcript on the test screen",

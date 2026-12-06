@@ -64,7 +64,7 @@
             <property name="xpath">
                 <value><![CDATA[
 //StringLiteral[matches(@Image, '^"[A-Z][a-z][^"]*[ .:!?…]')]
-  [ancestor::CompilationUnit/PackageDeclaration[matches(@Name, '^com\.whisperonnx\.(backend|recording|endpoint|prefs)(\.|$)')]]
+  [ancestor::CompilationUnit/PackageDeclaration[matches(@Name, '^dev\.starkbit\.saki\.(backend|recording|endpoint|prefs)(\.|$)')]]
   [not(ancestor::MethodCall[TypeExpression/ClassType[@SimpleName = 'Log']])]
   [not(ancestor::ConstructorCall[ends-with(ClassType/@SimpleName, 'Exception')])]
   [not(ancestor::MethodCall[@MethodName = ('addHeader', 'header')])]

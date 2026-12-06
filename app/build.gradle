@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = 'com.whisperonnx'
+    namespace = 'dev.starkbit.saki'
     compileSdk = 35
 
     lint {
@@ -145,7 +145,7 @@ tasks.register('cpd', JavaExec) {
     mainClass = 'net.sourceforge.pmd.cli.PmdCli'
     args 'cpd', '--minimum-tokens', '70', '--language', 'java', '--format', 'text', '--ignore-annotations',
             '--no-fail-on-violation', '--dir', file('src/main/java').path,
-            '--exclude', file('src/main/java/com/whisperonnx/thirdparty').path
+            '--exclude', file('src/main/java/dev/starkbit/saki/thirdparty').path
     doFirst { standardOutput = new FileOutputStream(report.get().asFile) }
     doLast {
         def found = report.get().asFile.text.trim()
@@ -158,7 +158,7 @@ tasks.register('cpd', JavaExec) {
 spotless {
     java {
         target 'src/**/*.java'
-        targetExclude 'src/main/java/com/whisperonnx/thirdparty/**'
+        targetExclude 'src/main/java/dev/starkbit/saki/thirdparty/**'
         palantirJavaFormat('2.50.0')
         trimTrailingWhitespace()
         endWithNewline()

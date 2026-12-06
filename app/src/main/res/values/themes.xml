@@ -3,7 +3,7 @@
         <item name="android:windowAnimationStyle">@null</item>
         <item name="android:windowNoDisplay">false</item>
     </style>
-    <style name="Theme.Saki.Dialog" parent="Theme.Whisper.Settings">
+    <style name="Theme.Saki.Dialog" parent="Theme.Saki">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:windowIsTranslucent">true</item>

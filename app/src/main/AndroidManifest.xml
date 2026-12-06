@@ -26,16 +26,16 @@
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:largeHeap="true"
-        android:theme="@style/Theme.Whisper.Settings"
+        android:theme="@style/Theme.Saki"
         android:networkSecurityConfig="@xml/network_security_config">
         <activity android:name=".testscreen.TestScreenActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
-            android:theme="@style/Theme.Whisper.Settings"
-            android:label="@string/whisper_test"
+            android:theme="@style/Theme.Saki"
+            android:label="@string/test_screen_label"
             android:exported="false" />
         <activity-alias android:name=".MainActivity"
             android:targetActivity=".testscreen.TestScreenActivity"
-            android:label="@string/whisper_test"
+            android:label="@string/test_screen_label"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -45,7 +45,7 @@
 
         <activity android:name=".setup.SetupActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
-            android:theme="@style/Theme.Whisper.Settings"
+            android:theme="@style/Theme.Saki"
             android:label="@string/setup_title"
             android:exported="true">
             <intent-filter>
@@ -62,7 +62,7 @@
             android:theme="@style/Theme.Saki.VoiceInput"
             android:configChanges="orientation|screenLayout|screenSize|keyboardHidden|keyboard|uiMode|density" />
         <activity-alias
-            android:name=".WhisperRecognizeActivity"
+            android:name=".SakiVoiceInputActivity"
             android:targetActivity=".voiceinput.VoiceInputActivity"
             android:exported="true">
             <intent-filter>
@@ -72,7 +72,7 @@
         </activity-alias>
 
         <service
-            android:name=".WhisperInputMethodService"
+            android:name=".SakiKeyboard"
             android:permission="android.permission.BIND_INPUT_METHOD"
             android:exported="true"
             android:foregroundServiceType="microphone"
@@ -80,11 +80,11 @@
             <intent-filter>
                 <action android:name="android.view.InputMethod" />
             </intent-filter>
-            <meta-data android:name="android.view.im" android:resource="@xml/whisper_voice_input" />
+            <meta-data android:name="android.view.im" android:resource="@xml/keyboard_method" />
         </service>
 
         <service
-            android:name=".WhisperRecognitionService"
+            android:name=".SakiVoiceInputService"
             android:directBootAware="true"
             android:exported="true"
             android:foregroundServiceType="microphone"
@@ -97,12 +97,12 @@
             </intent-filter>
             <meta-data
                 android:name="android.speech"
-                android:resource="@xml/whisper_recognition_service_metadata" />
+                android:resource="@xml/voice_input_service" />
         </service>
 
         <activity android:name=".settings.SettingsActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode"
-            android:theme="@style/Theme.Whisper.Settings"
+            android:theme="@style/Theme.Saki"
             android:label="@string/settings"
             android:exported="true">
             <intent-filter>
@@ -112,14 +112,14 @@
 
         <activity android:name=".dictionary.DictionaryActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode"
-            android:theme="@style/Theme.Whisper.Settings"
+            android:theme="@style/Theme.Saki"
             android:label="@string/settings_dictionary_title"
             android:windowSoftInputMode="adjustResize"
             android:exported="false" />
 
         <activity android:name=".backup.BackupActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode"
-            android:theme="@style/Theme.Whisper.Settings"
+            android:theme="@style/Theme.Saki"
             android:label="@string/settings_backup_title"
             android:exported="false" />
 

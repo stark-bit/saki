@@ -139,7 +139,7 @@ In any text field, switch to Saki with your keyboard's switch key. The keyboard 
 To use it as system voice input: *System › Languages › Speech › Voice input*. If it does not appear in that list:
 
 ```
-adb shell settings put secure voice_recognition_service dev.starkbit.saki/com.whisperonnx.WhisperRecognitionService
+adb shell settings put secure voice_recognition_service dev.starkbit.saki/dev.starkbit.saki.SakiVoiceInputService
 ```
 
 ## Building
