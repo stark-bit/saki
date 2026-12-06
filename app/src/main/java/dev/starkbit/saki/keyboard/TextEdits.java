@@ -5,18 +5,20 @@ import android.view.inputmethod.EditorInfo;
 public final class TextEdits {
     private TextEdits() {}
 
-    public static int wordDeleteLength(CharSequence before) {
-        if (before == null) return 0;
-        int i = before.length();
-        while (i > 0 && Character.isWhitespace(before.charAt(i - 1))) i--;
-        if (i > 0 && Character.isLetterOrDigit(before.charAt(i - 1))) {
-            while (i > 0 && Character.isLetterOrDigit(before.charAt(i - 1))) i--;
-        } else {
-            while (i > 0
-                    && !Character.isWhitespace(before.charAt(i - 1))
-                    && !Character.isLetterOrDigit(before.charAt(i - 1))) i--;
+    public static int deleteLength(CharSequence before) {
+        if (before == null || before.length() == 0) return 0;
+        int end = before.length();
+        if (!Character.isLetterOrDigit(before.charAt(end - 1))) {
+            return Character.charCount(Character.codePointBefore(before, end));
         }
-        return before.length() - i;
+        int i = end;
+        while (i > 0 && (Character.isLetterOrDigit(before.charAt(i - 1)) || isApostropheInWord(before, i - 1))) i--;
+        return end - i;
+    }
+
+    private static boolean isApostropheInWord(CharSequence text, int index) {
+        char c = text.charAt(index);
+        return (c == '\'' || c == '\u2019') && index > 0 && Character.isLetterOrDigit(text.charAt(index - 1));
     }
 
     public static String bulletInsert(CharSequence charBefore) {

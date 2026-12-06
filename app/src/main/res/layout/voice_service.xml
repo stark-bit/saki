@@ -45,18 +45,6 @@
             android:tint="@color/ime_on_key"
             android:contentDescription="@string/dot_button"/>
         <ImageButton
-            android:id="@+id/btnSpace"
-            android:layout_width="32dp"
-            android:layout_height="36dp"
-            android:layout_marginHorizontal="2dp"
-            android:layout_marginVertical="3dp"
-            android:padding="7dp"
-            android:scaleType="fitCenter"
-            android:background="@drawable/ime_key_background"
-            android:src="@drawable/ic_ime_space"
-            android:tint="@color/ime_on_key"
-            android:contentDescription="@string/space_button"/>
-        <ImageButton
             android:id="@+id/btnBullet"
             android:layout_width="32dp"
             android:layout_height="36dp"
@@ -68,6 +56,18 @@
             android:src="@drawable/ic_ime_bullet_list"
             android:tint="@color/ime_on_key"
             android:contentDescription="@string/bullet_button"/>
+        <ImageButton
+            android:id="@+id/btnSpace"
+            android:layout_width="32dp"
+            android:layout_height="36dp"
+            android:layout_marginHorizontal="2dp"
+            android:layout_marginVertical="3dp"
+            android:padding="7dp"
+            android:scaleType="fitCenter"
+            android:background="@drawable/ime_key_background"
+            android:src="@drawable/ic_ime_space"
+            android:tint="@color/ime_on_key"
+            android:contentDescription="@string/space_button"/>
         <TextView
             android:id="@+id/tv_status_inline"
             android:layout_width="0dp"

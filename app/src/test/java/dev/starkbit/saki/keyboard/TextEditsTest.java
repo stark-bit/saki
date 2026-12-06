@@ -7,31 +7,22 @@ import org.junit.Test;
 
 public class TextEditsTest {
     private static int del(String before) {
-        return TextEdits.wordDeleteLength(before);
+        return TextEdits.deleteLength(before);
     }
 
     @Test
-    public void deletesLastWord() {
+    public void deletesTheWholeWord() {
         assertEquals(5, del("hello world"));
         assertEquals(4, del("word"));
     }
 
     @Test
-    public void deletesTrailingWhitespaceWithTheWord() {
-        assertEquals(8, del("hello world   "));
-        assertEquals(6, del("hello\tthere\n"));
-    }
-
-    @Test
-    public void onlyWhitespaceDeletesIt() {
-        assertEquals(3, del("   "));
-    }
-
-    @Test
-    public void punctuationRunIsItsOwnWord() {
-        assertEquals(3, del("wait..."));
-        assertEquals(2, del("hello, "));
-        assertEquals(3, del("a ?!;"));
+    public void spaceDotAndCommaGoOneAtATime() {
+        assertEquals(1, del("hello "));
+        assertEquals(1, del("hello."));
+        assertEquals(1, del("hello,"));
+        assertEquals(1, del("wait..."));
+        assertEquals(1, del("line\n"));
     }
 
     @Test
@@ -41,20 +32,21 @@ public class TextEditsTest {
     }
 
     @Test
-    public void emojiIsDeletedWhole() {
-        assertEquals(2, del("nice 😀"));
-        assertEquals(4, del("nice 😀😀"));
+    public void apostropheInsideAWordIsPartOfIt() {
+        assertEquals(5, del("I don't"));
+        assertEquals(4, del("it\u2019s"));
+        assertEquals(1, del("'"));
     }
 
     @Test
-    public void stopsAtApostrophe() {
-        assertEquals(1, del("it's"));
+    public void emojiIsDeletedWhole() {
+        assertEquals(2, del("nice \uD83D\uDE00"));
     }
 
     @Test
     public void nothingBeforeCursor() {
         assertEquals(0, del(""));
-        assertEquals(0, TextEdits.wordDeleteLength(null));
+        assertEquals(0, TextEdits.deleteLength(null));
     }
 
     @Test

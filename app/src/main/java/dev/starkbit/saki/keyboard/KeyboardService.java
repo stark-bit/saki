@@ -305,10 +305,10 @@ public class KeyboardService extends InputMethodService {
 
         private long interval;
 
-        private final Runnable repeatWordDelete = new Runnable() {
+        private final Runnable repeatDelete = new Runnable() {
             @Override
             public void run() {
-                deleteWordBeforeCursor();
+                deleteBeforeCursor();
                 HapticFeedback.tick(mContext);
                 interval = Math.max(MIN_INTERVAL_MS, (long) (interval * ACCELERATION));
                 handler.postDelayed(this, interval);
@@ -320,14 +320,14 @@ public class KeyboardService extends InputMethodService {
         public boolean onTouch(View v, MotionEvent event) {
             switch (event.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN:
-                    sendKey(KeyEvent.KEYCODE_DEL);
+                    deleteBeforeCursor();
                     HapticFeedback.tick(mContext);
                     interval = START_INTERVAL_MS;
-                    handler.postDelayed(repeatWordDelete, HOLD_DELAY_MS);
+                    handler.postDelayed(repeatDelete, HOLD_DELAY_MS);
                     break;
                 case MotionEvent.ACTION_UP:
                 case MotionEvent.ACTION_CANCEL:
-                    handler.removeCallbacks(repeatWordDelete);
+                    handler.removeCallbacks(repeatDelete);
                     break;
             }
             return true;
@@ -647,7 +647,7 @@ public class KeyboardService extends InputMethodService {
         HapticFeedback.tick(mContext);
     }
 
-    private void deleteWordBeforeCursor() {
+    private void deleteBeforeCursor() {
         InputConnection ic = getCurrentInputConnection();
         if (ic == null) return;
         CharSequence selected = ic.getSelectedText(0);
@@ -655,7 +655,8 @@ public class KeyboardService extends InputMethodService {
             ic.commitText("", 1);
             return;
         }
-        int n = TextEdits.wordDeleteLength(ic.getTextBeforeCursor(64, 0));
+        int n = TextEdits.deleteLength(ic.getTextBeforeCursor(64, 0));
         if (n > 0) ic.deleteSurroundingText(n, 0);
+        else sendKey(KeyEvent.KEYCODE_DEL);
     }
 }
