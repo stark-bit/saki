@@ -1,72 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:background="@drawable/recognizer_background"
-    android:layout_gravity="bottom"
-    android:padding="5dp">
+    android:background="@drawable/voice_input_background"
+    android:paddingHorizontal="8dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="8dp">
 
-    <ProgressBar
-        android:id="@+id/processing_bar"
+    <TextView
+        android:id="@+id/tv_status"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:indeterminate="false"
-        android:progressTint="@color/colorAccent"
-        android:progressBackgroundTint="@color/lightGrey"
-        android:indeterminateTint="@color/colorAccent"
-        style="?android:attr/progressBarStyleHorizontal"/>
+        android:gravity="center_horizontal"
+        android:paddingHorizontal="8dp"
+        android:paddingBottom="10dp"
+        android:maxLines="3"
+        android:ellipsize="end"
+        android:textSize="14sp"
+        android:textColor="@color/ime_on_key_dim" />
 
-    <RelativeLayout
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="5dp"
         android:orientation="horizontal">
 
         <ImageButton
             android:id="@+id/btnCancel"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
-            android:background="@color/darkGrey"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="2dp"
+            android:paddingVertical="10dp"
+            android:scaleType="fitCenter"
+            android:background="@drawable/ime_key_background"
             android:src="@drawable/ic_cancel_36dp"
+            app:tint="@color/ime_on_key"
             android:contentDescription="@string/exit_button"/>
 
         <ImageButton
-            android:id="@+id/btnModeAuto"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentEnd="true"
-            android:background="@color/darkGrey"
-            android:src="@drawable/ic_auto_off_36dp"
-            android:contentDescription="@string/auto_button"/>
-
-        <ImageButton
-            android:id="@+id/btnBackend"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="10dp"
-            android:layout_toStartOf="@id/btnModeAuto"
-            android:background="@color/darkGrey"
-            android:src="@drawable/ic_cloud_off_36dp"
-            android:contentDescription="@string/backend_toggle" />
-
-    </RelativeLayout>
-
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="10dp"
-        android:layout_gravity="center_horizontal"
-        android:orientation="horizontal">
-
-        <ImageButton
             android:id="@+id/btnRecord"
-            android:layout_width="96dp"
-            android:layout_height="wrap_content"
-            android:layout_margin="3dp"
-            android:background="@drawable/rounded_button_background"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="2.5"
+            android:layout_marginHorizontal="2dp"
+            android:paddingVertical="8dp"
+            android:scaleType="fitCenter"
+            android:background="@drawable/ime_mic_background"
             android:src="@drawable/ic_mic_48dp"
+            app:tint="@color/ime_on_key"
             android:contentDescription="@string/record_button"/>
 
     </LinearLayout>

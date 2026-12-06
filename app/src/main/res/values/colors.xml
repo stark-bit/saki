@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="black">#FF020617</color>
-    <color name="lightGrey">#FF334155</color>
-    <color name="darkGrey">#FF1E293B</color>
-    <color name="colorAccent">#FF64748B</color>
-    <color name="windowBackground">#FF0F172A</color>
-    <color name="textPrimary">#FFF8FAFC</color>
     <color name="ime_bg">#FF1D100A</color>
     <color name="ime_key">#FF36271F</color>
     <color name="ime_key_pressed">#FF4E3D33</color>

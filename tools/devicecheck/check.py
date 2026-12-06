@@ -364,6 +364,25 @@ def check_quick_record_error():
     assert finished == [expected], f"quick record showed {finished}, expected {expected!r}"
 
 
+def voice_input_shown():
+    return "VoiceInputActivity" in shell("dumpsys activity activities | grep topResumedActivity", check=False)
+
+
+def check_voice_input():
+    leave_check_screen()
+    shell("input keyevent KEYCODE_HOME")
+    server("/reset", b"")
+    since = now()
+    shell(f"am start -a android.speech.action.RECOGNIZE_SPEECH -n {PKG}/com.whisperonnx.WhisperRecognizeActivity")
+    listening = label("voice_input_listening")
+    wait("the voice input dialog to listen", lambda: (getattr(node("tv_status"), "get", lambda k: None)("text")) == listening)
+    time.sleep(1.2)
+    tap("btnRecord")
+    wait("the voice input dialog to return the text", lambda: logged(since, "VoiceInputActivity", "Returned a result"), 15)
+    assert len(events("/v1/audio/transcriptions")) == 1, "the voice input dialog did not transcribe once"
+    wait("the voice input dialog to close", lambda: not voice_input_shown())
+
+
 def open_dictionary_screen():
     leave_check_screen()
     shell(f"am start -n {PKG}/com.whisperonnx.settings.SettingsActivity --activity-clear-task")
@@ -417,7 +436,7 @@ def describe_screen():
 STRINGS = {}
 
 CHECKS = [check_keys, check_cursor_drag, check_dictation_at_cursor, check_send_target,
-          check_toggles_are_saved, check_quick_record, check_test_screen, check_server_error,
+          check_toggles_are_saved, check_quick_record, check_voice_input, check_test_screen, check_server_error,
           check_network_error, check_endpoint_error, check_quick_record_error, check_dictionary]
 
 
