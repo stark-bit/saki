@@ -67,10 +67,12 @@ run: build install ## Build and install (full pipeline)
 
 VERSION := $(shell grep -m1 versionName app/build.gradle | sed -E 's/.*"(.*)".*/\1/')
 
-release: ## Build signed release APK (arm64) into dist/
+release: ## Build signed release APK (arm64) into dist/, and record the names Android stores in config/released-components.txt
 	$(GRADLEW) assembleRelease
 	mkdir -p dist
 	cp app/build/outputs/apk/release/app-release.apk dist/saki-$(VERSION).apk
+	$(GRADLEW) testDebugUnitTest --tests dev.starkbit.saki.ComponentsTest.listsStoredNamesForTheNextRelease --rerun
+	cp app/build/released-components.txt config/released-components.txt
 	@echo "$(GREEN)dist/saki-$(VERSION).apk$(NC)"
 
 clean: ## Remove build artifacts

@@ -1,0 +1,6 @@
+android.appwidget.action.APPWIDGET_UPDATE dev.starkbit.saki.QuickRecordWidget
+android.intent.action.ASSIST dev.starkbit.saki.QuickRecordActivity
+android.intent.category.LAUNCHER dev.starkbit.saki.MainActivity
+android.speech.RecognitionService dev.starkbit.saki.SakiVoiceInputService
+android.speech.action.RECOGNIZE_SPEECH dev.starkbit.saki.SakiVoiceInputActivity
+android.view.InputMethod dev.starkbit.saki.SakiKeyboard

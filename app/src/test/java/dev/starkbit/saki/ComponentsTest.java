@@ -8,8 +8,14 @@ import dev.starkbit.saki.ui.Components;
 import java.io.File;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
 import javax.xml.parsers.DocumentBuilderFactory;
 import org.junit.BeforeClass;
 import org.junit.Test;
@@ -21,16 +27,19 @@ public class ComponentsTest {
     private static final String ANDROID = "http://schemas.android.com/apk/res/android";
     private static final String PACKAGE = "dev.starkbit.saki";
 
-    private static final String[][] STORED = {
-        {"activity-alias", ".MainActivity", "launcher icon"},
-        {"activity-alias", ".SakiVoiceInputActivity", "default speech recognizer activity"},
-        {"activity-alias", ".QuickRecordActivity", "digital assistant"},
-        {"service", ".SakiKeyboard", "enabled keyboard"},
-        {"service", ".SakiVoiceInputService", "system voice input"},
-        {"receiver", ".QuickRecordWidget", "placed widgets"},
+    private static final String[][] ROLES_ANDROID_STORES = {
+        {"android.intent.category.LAUNCHER", "launcher icon"},
+        {"android.view.InputMethod", "enabled keyboard"},
+        {"android.speech.RecognitionService", "system voice input"},
+        {"android.speech.action.RECOGNIZE_SPEECH", "default speech recognizer activity"},
+        {"android.intent.action.ASSIST", "digital assistant"},
+        {"android.appwidget.action.APPWIDGET_UPDATE", "placed widgets"},
     };
+    private static final File RELEASED = new File("../config/released-components.txt");
+    private static final File NEXT_RELEASE = new File("build/released-components.txt");
 
     private static final Map<String, String> declared = new HashMap<>();
+    private static final Set<String> stored = new TreeSet<>();
     private static Document manifest;
 
     @BeforeClass
@@ -39,21 +48,54 @@ public class ComponentsTest {
         for (String tag : new String[] {"activity", "activity-alias", "service", "receiver"}) {
             NodeList nodes = manifest.getElementsByTagName(tag);
             for (int i = 0; i < nodes.getLength(); i++) {
-                declared.put(resolve(((Element) nodes.item(i)).getAttributeNS(ANDROID, "name")), tag);
+                Element component = (Element) nodes.item(i);
+                String name = resolve(component.getAttributeNS(ANDROID, "name"));
+                declared.put(name, tag);
+                collectStored(component, name);
+            }
+        }
+    }
+
+    private static void collectStored(Element component, String name) {
+        NodeList filters = component.getElementsByTagName("*");
+        for (int i = 0; i < filters.getLength(); i++) {
+            String value = ((Element) filters.item(i)).getAttributeNS(ANDROID, "name");
+            for (String[] role : ROLES_ANDROID_STORES) {
+                if (role[0].equals(value)) stored.add(role[0] + " " + name);
             }
         }
     }
 
     @Test
-    public void storedNamesAreStillDeclared() {
-        for (String[] name : STORED) {
-            assertEquals(
-                    name[1] + " is stored by Android as the " + name[2] + "; renaming it turns that off"
-                            + " after an update. Keep it declared as a " + name[0] + ": an <activity-alias> to the"
-                            + " moved activity, or an empty subclass in " + PACKAGE,
-                    name[0],
-                    declared.get(resolve(name[1])));
+    public void namesTheLastReleaseStoredAreStillDeclared() throws Exception {
+        List<String> missing = new ArrayList<>();
+        for (String line : Files.readAllLines(RELEASED.toPath(), StandardCharsets.UTF_8)) {
+            if (!line.isEmpty() && !stored.contains(line)) missing.add(describe(line));
         }
+        assertTrue(
+                "The last release declared these, and Android stores them in the user's settings."
+                        + " Renaming one turns that setting off after an update: the keyboard can't be"
+                        + " switched to, the assistant and widgets stop working. Keep the old name declared,"
+                        + " as an <activity-alias> or an empty subclass with that name."
+                        + " To break them on purpose, run make release, which records the new names in "
+                        + RELEASED.getName() + ": " + missing,
+                missing.isEmpty());
+    }
+
+    @Test
+    public void listsStoredNamesForTheNextRelease() throws Exception {
+        assertEquals(
+                ROLES_ANDROID_STORES.length,
+                stored.stream().map(s -> s.split(" ")[0]).distinct().count());
+        Files.write(NEXT_RELEASE.toPath(), stored, StandardCharsets.UTF_8);
+    }
+
+    private static String describe(String line) {
+        String[] parts = line.split(" ");
+        for (String[] role : ROLES_ANDROID_STORES) {
+            if (role[0].equals(parts[0])) return parts[1] + " (" + role[1] + ")";
+        }
+        return line;
     }
 
     @Test

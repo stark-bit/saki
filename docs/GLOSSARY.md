@@ -78,7 +78,7 @@ The server's address is the **Server URL**, never "endpoint URL", even though it
 
 Android remembers the keyboard, system voice input, the launcher icon, the digital assistant and placed widgets by
 class name. Those names are aliases or empty classes in `dev.starkbit.saki`, so code can move without turning them
-off. `ComponentsTest` lists them.
+off. `make release` records them in `config/released-components.txt`, and `make check` fails if one disappears.
 
 ## Code names that don't match the terms
 
