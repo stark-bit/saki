@@ -7,6 +7,11 @@ APK      := app/build/outputs/apk/debug/app-debug.apk
 TEST_APK := app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 PACKAGE  := dev.starkbit.saki
 DEBUG_PACKAGE := $(PACKAGE).debug
+AVD_NAME := saki-check
+AVD_IMAGE := system-images;android-35;google_apis;x86_64
+EMULATOR := emulator-5554
+SDK_BIN  := $(SDK_DIR)/cmdline-tools/latest/bin
+export ANDROID_AVD_HOME ?= $(HOME)/.config/.android/avd
 
 # External: adb lists ready phones as "device", others as "offline" or "unauthorized"
 DEVICE ?= $(shell $(ADB) devices 2>/dev/null | grep -v 'List' | grep 'device$$' | head -1 | awk '{print $$1}')
@@ -19,7 +24,7 @@ NC     := \033[0m
 
 .DEFAULT_GOAL := help
 
-.PHONY: help device build install uninstall clean run test format check device-check push-parakeet bench release
+.PHONY: help device emulator emulator-stop build install uninstall clean run test format check device-check push-parakeet bench release
 
 help: ## Show this help message
 	@echo "$(CYAN)Saki Makefile$(NC)"
@@ -91,6 +96,25 @@ check: ## Formatting, package boundaries, comments, complexity, copy-paste, lint
 	$(GRADLEW) pmd cpd
 	$(GRADLEW) lintDebug
 	$(GRADLEW) testDebugUnitTest
+
+emulator: ## Boot a headless Android emulator that device-check can drive instead of the phone (installs it on first run)
+	@test -d "$(ANDROID_AVD_HOME)/$(AVD_NAME).avd" || { \
+		yes | $(SDK_BIN)/sdkmanager --licenses >/dev/null; \
+		$(SDK_BIN)/sdkmanager "emulator" "$(AVD_IMAGE)" && \
+		echo no | $(SDK_BIN)/avdmanager create avd -n $(AVD_NAME) -k "$(AVD_IMAGE)" -d pixel_7; }
+	@$(ADB) -s $(EMULATOR) get-state >/dev/null 2>&1 || { \
+		nohup $(SDK_DIR)/emulator/emulator -avd $(AVD_NAME) -port 5554 -no-window -no-audio -no-boot-anim \
+			-no-snapshot-save -gpu swiftshader_indirect >/tmp/saki-emulator.log 2>&1 & }
+	@echo "$(CYAN)Waiting for $(EMULATOR) to boot...$(NC)"
+	@for i in $$(seq 90); do \
+		[ "$$($(ADB) -s $(EMULATOR) shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && exit 0; \
+		sleep 2; \
+	done; echo "$(RED)$(EMULATOR) did not boot in 3 minutes. See /tmp/saki-emulator.log$(NC)"; exit 1
+	@echo "$(GREEN)Ready. Run: make device-check DEVICE=$(EMULATOR)$(NC)"
+
+emulator-stop: ## Shut down the emulator
+	-$(ADB) -s $(EMULATOR) emu kill
+	@while $(ADB) devices | grep -q "^$(EMULATOR)"; do sleep 1; done
 
 device-check: build ## Drive a debug copy on the phone against fake servers on this machine (CHECKS="check_keys ...")
 ifeq ($(DEVICE),)

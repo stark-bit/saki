@@ -73,6 +73,7 @@ The server's address is the **Server URL**, never "endpoint URL", even though it
 | **Dictionary screen** | Add, edit and delete dictionary entries, as spoken/written pairs. Saves as you type. Opens from Settings. | "Dictionary" | `DictionaryActivity`, `activity_dictionary.xml` | word list |
 | **Backup screen** | Exports the settings and dictionary to a settings backup, or imports one, replacing them. Opens from Settings. | "Back up settings" | `BackupActivity`, `activity_backup.xml` | sync |
 | **Device check screen** | Debug builds only: a text field that `make device-check` types into. | "Device check field" | `DeviceCheckActivity` (in `src/debug`) | test app |
+| **Device check emulator** | A headless Android emulator on this machine that `make device-check` can drive instead of the phone. Started by `make emulator`, stopped by `make emulator-stop`. | | `saki-check` (virtual device), `emulator-5554` | virtual phone, AVD |
 | **System voice input** | Saki as Android's speech recognizer for other apps. When an app's mic button opens it, a dialog starts listening straight away and returns the text to the app when you pause or tap the mic. | | `VoiceInputService`, `VoiceInputActivity` | |
 
 ## Names Android stores
