@@ -18,7 +18,7 @@ OpenAI-compatible server. English only. *Saki* is Latvian for "say!".
 - **Long dictation and meetings.** Auto mode transcribes in 8 s chunks while you keep talking. [More](#recording)
 - **Your own server, if you want one.** Any OpenAI-compatible server, for example [achetronic/parakeet](https://github.com/achetronic/parakeet) on your LAN. [More](#transcription-backends)
 - **Voice notes by POST.** Speak, and it lands in your digital notes, or any other URL, via a body template. [More](#send-to-endpoint)
-- **FUTO Keyboard integration.** Record or send with Saki without switching keyboards. [More](#futo-keyboard-integration)
+- **FUTO Keyboard integration.** Record or send with Saki without switching keyboards, from the [FUTO Keyboard (Saki)](https://github.com/stark-bit/futo-keyboard-saki) fork. [More](#futo-keyboard-integration)
 
 <img src="docs/screenshots/saki-keyboard-in-use.jpg" height="500"/>
 
