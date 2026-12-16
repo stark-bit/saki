@@ -4,9 +4,7 @@ import android.Manifest;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.media.AudioFormat;
-import android.media.AudioManager;
 import android.media.AudioRecord;
-import android.media.MediaRecorder;
 import android.util.Log;
 import androidx.annotation.RequiresPermission;
 import androidx.core.app.ActivityCompat;
@@ -17,6 +15,8 @@ import com.konovalov.vad.webrtc.config.Mode;
 import com.konovalov.vad.webrtc.config.SampleRate;
 import dev.starkbit.saki.prefs.Prefs;
 import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.Lock;
@@ -43,6 +43,7 @@ public class Recorder {
 
     private RecorderListener mListener;
     private volatile ChunkListener mChunkListener;
+    private volatile InputStream mAudioPipe;
     private volatile int mChunkMs = CHUNK_MS;
     private final Lock lock = new ReentrantLock();
     private final Condition hasTask = lock.newCondition();
@@ -65,6 +66,10 @@ public class Recorder {
 
     public void setListener(RecorderListener listener) {
         this.mListener = listener;
+    }
+
+    public void setAudioPipe(InputStream pipe) {
+        this.mAudioPipe = pipe;
     }
 
     public void setChunkListener(ChunkListener listener) {
@@ -159,7 +164,7 @@ public class Recorder {
         }
     }
 
-    private void recordAudio() {
+    private void recordAudio() throws IOException {
         if (ActivityCompat.checkSelfPermission(mContext, Manifest.permission.RECORD_AUDIO)
                 != PackageManager.PERMISSION_GRANTED) {
             Log.d(TAG, "AudioRecord permission is not granted");
@@ -168,13 +173,7 @@ public class Recorder {
         }
 
         int bufferSize = bufferSize();
-        AudioManager audioManager = (AudioManager) mContext.getSystemService(Context.AUDIO_SERVICE);
-        if (prefs.bluetooth()) {
-            audioManager.startBluetoothSco();
-            audioManager.setBluetoothScoOn(true);
-        }
-        AudioRecord audioRecord = openAudioRecord(bufferSize);
-        audioRecord.startRecording();
+        AudioInput input = openInput(bufferSize);
 
         ChunkListener chunkListener = mChunkListener;
         boolean chunked = chunkListener != null;
@@ -186,7 +185,7 @@ public class Recorder {
         boolean isRecording = false;
 
         while (mInProgress.get() && (chunked || totalBytesRead < BYTES_PER_SECOND * 30)) {
-            int bytesRead = audioRecord.read(audioData, 0, VAD_FRAME_SIZE * 2);
+            int bytesRead = input.read(audioData, VAD_FRAME_SIZE * 2);
             if (bytesRead <= 0) {
                 Log.d(TAG, "AudioRecord error, bytes read: " + bytesRead);
                 break;
@@ -199,10 +198,7 @@ public class Recorder {
         Log.d(TAG, "Total bytes recorded: " + totalBytesRead);
 
         closeVad();
-        audioRecord.stop();
-        audioRecord.release();
-        audioManager.stopBluetoothSco();
-        audioManager.setBluetoothScoOn(false);
+        input.close();
 
         deliver(outputBuffer, chunkListener);
         sendUpdate(totalBytesRead > 6400 ? RecorderEvent.DONE : RecorderEvent.TOO_SHORT);
@@ -220,16 +216,11 @@ public class Recorder {
     }
 
     @RequiresPermission(Manifest.permission.RECORD_AUDIO)
-    private static AudioRecord openAudioRecord(int bufferSize) {
-        return new AudioRecord.Builder()
-                .setAudioSource(MediaRecorder.AudioSource.MIC)
-                .setAudioFormat(new AudioFormat.Builder()
-                        .setChannelMask(AudioFormat.CHANNEL_IN_MONO)
-                        .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-                        .setSampleRate(SAMPLE_RATE)
-                        .build())
-                .setBufferSizeInBytes(bufferSize)
-                .build();
+    private AudioInput openInput(int bufferSize) {
+        InputStream pipe = mAudioPipe;
+        mAudioPipe = null;
+        if (pipe != null) return new PipeInput(pipe);
+        return new MicInput(mContext, prefs.bluetooth(), SAMPLE_RATE, bufferSize);
     }
 
     private static void emitChunkIfFull(
