@@ -128,7 +128,7 @@ The names used for keys, modes and screens are listed in the [glossary](docs/GLO
 
 If you'd rather keep a full keyboard, [FUTO Keyboard (Saki)](https://github.com/stark-bit/futo-keyboard-saki) is a fork of [FUTO Keyboard](https://github.com/futo-org/android-keyboard) that hands voice input to Saki. It is a personal, non-commercial modified version, not made or supported by FUTO.
 
-<img src="docs/screenshots/futo-keyboard-saki.jpg" width="380"/>
+<img src="docs/screenshots/futo-keyboard-saki.jpg" width="227"/>
 
 The outlined keys are the Saki integration:
 - **Mic:** FUTO Keyboard's own voice key. With the setting below on, it records with Saki and types the text at the cursor.
