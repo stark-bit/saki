@@ -165,6 +165,12 @@ public class Transcriber {
         });
     }
 
+    private synchronized ParakeetRecognizer takeParakeet() {
+        ParakeetRecognizer loaded = parakeet;
+        parakeet = null;
+        return loaded;
+    }
+
     public void unloadModel() {
         clearChunks();
         if (chunkThread != null) {
@@ -178,10 +184,8 @@ public class Transcriber {
         if (recognizer != null) {
             recognizer.destroy();
         }
-        if (parakeet != null) {
-            parakeet.close();
-            parakeet = null;
-        }
+        ParakeetRecognizer loaded = takeParakeet();
+        if (loaded != null) loaded.close();
         if (serverTranscriber != null) {
             serverTranscriber.shutdown();
             serverTranscriber = null;
