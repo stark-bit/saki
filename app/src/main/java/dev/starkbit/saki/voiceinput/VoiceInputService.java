@@ -1,16 +1,24 @@
 package dev.starkbit.saki.voiceinput;
 
-import static android.speech.SpeechRecognizer.ERROR_CLIENT;
+import static android.speech.SpeechRecognizer.ERROR_AUDIO;
 import static android.speech.SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS;
+import static android.speech.SpeechRecognizer.ERROR_NETWORK;
+import static android.speech.SpeechRecognizer.ERROR_NO_MATCH;
+import static android.speech.SpeechRecognizer.ERROR_SERVER;
+import static android.speech.SpeechRecognizer.ERROR_SPEECH_TIMEOUT;
 
+import android.content.Context;
+import android.content.ContextParams;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.ParcelFileDescriptor;
 import android.os.RemoteException;
 import android.speech.RecognitionService;
+import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
 import android.util.Log;
 import android.widget.Toast;
@@ -18,10 +26,14 @@ import androidx.core.content.ContextCompat;
 import dev.starkbit.saki.R;
 import dev.starkbit.saki.backend.Transcriber;
 import dev.starkbit.saki.backend.TranscriptionStatus;
+import dev.starkbit.saki.endpoint.EndpointSender;
+import dev.starkbit.saki.prefs.Prefs;
 import dev.starkbit.saki.recording.Recorder;
 import dev.starkbit.saki.recording.RecorderEvent;
 import dev.starkbit.saki.ui.Components;
 import dev.starkbit.saki.ui.HapticFeedback;
+import dev.starkbit.saki.ui.Labels;
+import java.io.InputStream;
 import java.util.ArrayList;
 
 public class VoiceInputService extends RecognitionService {
@@ -29,6 +41,8 @@ public class VoiceInputService extends RecognitionService {
     private Recorder mRecorder = null;
     private Transcriber mTranscriber = null;
     private boolean recognitionCancelled = false;
+    private boolean answered = false;
+    private boolean sendToEndpoint = false;
 
     @Override
     protected void onStartListening(Intent recognizerIntent, Callback callback) {
@@ -36,7 +50,11 @@ public class VoiceInputService extends RecognitionService {
 
         initModel(callback);
 
-        mRecorder = new Recorder(this);
+        answered = false;
+        sendToEndpoint = recognizerIntent.getBooleanExtra(EndpointRequest.EXTRA_SEND_TO_ENDPOINT, false);
+        mRecorder = new Recorder(recordingContext(callback));
+        InputStream audioPipe = audioPipe(recognizerIntent);
+        if (audioPipe != null) mRecorder.setAudioPipe(audioPipe);
         mRecorder.setListener((event, detail) -> onRecorderUpdate(event, callback));
 
         if (!mTranscriber.isInProgress()) {
@@ -44,6 +62,22 @@ public class VoiceInputService extends RecognitionService {
             startRecording();
             call(callback::beginningOfSpeech);
         }
+    }
+
+    // External: since Android 13 a caller may stream its own audio through EXTRA_AUDIO_SOURCE
+    private static InputStream audioPipe(Intent recognizerIntent) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return null;
+        ParcelFileDescriptor pipe =
+                recognizerIntent.getParcelableExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE, ParcelFileDescriptor.class);
+        return pipe == null ? null : new ParcelFileDescriptor.AutoCloseInputStream(pipe);
+    }
+
+    private Context recordingContext(Callback callback) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return this;
+        // External: Android 12+ silences a background RecognitionService unless it records for its caller
+        return createContext(new ContextParams.Builder()
+                .setNextAttributionSource(callback.getCallingAttributionSource())
+                .build());
     }
 
     private void onRecorderUpdate(RecorderEvent event, Callback callback) {
@@ -57,7 +91,13 @@ public class VoiceInputService extends RecognitionService {
                 startTranscription();
                 break;
             case TOO_SHORT:
-                call(() -> callback.error(ERROR_CLIENT));
+                fail(callback, ERROR_SPEECH_TIMEOUT);
+                break;
+            case NO_PERMISSION:
+                fail(callback, ERROR_INSUFFICIENT_PERMISSIONS);
+                break;
+            case FAILED:
+                fail(callback, ERROR_AUDIO);
                 break;
         }
     }
@@ -100,22 +140,79 @@ public class VoiceInputService extends RecognitionService {
         mTranscriber.loadModel();
         mTranscriber.setListener(new Transcriber.Listener() {
             @Override
-            public void onUpdateReceived(TranscriptionStatus status, String detail) {}
+            public void onUpdateReceived(TranscriptionStatus status, String detail) {
+                if (status.isProblem || status == TranscriptionStatus.EMPTY_TRANSCRIPTION) {
+                    Log.d(TAG, status + " " + detail);
+                    fail(callback, errorFor(status));
+                }
+            }
 
             @Override
             public void onResultReceived(String transcript) {
-                String result = transcript.trim();
-                if (result.isEmpty()) return;
+                String result = transcript == null ? "" : transcript.trim();
+                if (result.isEmpty()) {
+                    fail(callback, ERROR_NO_MATCH);
+                    return;
+                }
                 Log.d(TAG, result);
-                call(() -> deliver(callback, result));
+                if (sendToEndpoint) sendThenDeliver(callback, result);
+                else call(() -> deliver(callback, result, Bundle.EMPTY));
             }
         });
     }
 
-    private void deliver(Callback callback, String result) throws RemoteException {
+    static int errorFor(TranscriptionStatus status) {
+        switch (status) {
+            case NETWORK_ERROR:
+                return ERROR_NETWORK;
+            case SERVER_REJECTED:
+            case SERVER_NOT_SET_UP:
+            case MODEL_FAILED:
+            case MODEL_NOT_LOADED:
+            case TIMED_OUT:
+            case FAILED:
+                return ERROR_SERVER;
+            case NO_AUDIO:
+            case TOO_SHORT:
+                return ERROR_SPEECH_TIMEOUT;
+            default:
+                return ERROR_NO_MATCH;
+        }
+    }
+
+    private synchronized boolean claimAnswer() {
+        if (answered) return false;
+        answered = true;
+        return true;
+    }
+
+    private void fail(Callback callback, int error) {
+        if (!claimAnswer()) return;
+        deinitModel();
+        call(() -> callback.error(error));
+    }
+
+    private void sendThenDeliver(Callback callback, String text) {
+        EndpointSender.Endpoint endpoint = EndpointRequest.target(Prefs.of(this));
+        if (endpoint == null) {
+            Bundle outcome = EndpointRequest.outcome(false, getString(R.string.endpoint_none_configured));
+            call(() -> deliver(callback, text, outcome));
+            return;
+        }
+        String name = Labels.endpoint(this, endpoint);
+        EndpointSender.post(endpoint, name, text, (sentTo, sentText, failure) -> {
+            Bundle outcome = failure == null
+                    ? EndpointRequest.outcome(true, getString(R.string.endpoint_sent, name))
+                    : EndpointRequest.outcome(false, name + ": " + Labels.sendFailure(this, failure));
+            call(() -> deliver(callback, text, outcome));
+        });
+    }
+
+    private void deliver(Callback callback, String result, Bundle outcome) throws RemoteException {
+        if (!claimAnswer()) return;
         callback.endOfSpeech();
         deinitModel();
-        Bundle results = new Bundle();
+        Bundle results = new Bundle(outcome);
         ArrayList<String> resultList = new ArrayList<>();
         resultList.add(result);
         results.putStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION, resultList);
