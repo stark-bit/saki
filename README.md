@@ -20,6 +20,14 @@ Saki in use in a browser. With the top row collapsed, the keyboard is a single r
 
 Parakeet on the phone: a short sentence in 170 ms, and a longer dictation (counting to 30) in 2.3 s.
 
+## At a glance
+
+- **Fast, offline dictation.** Parakeet on the phone turns a short sentence into text in 170 ms. [More](#transcription-backends)
+- **Long dictation and meetings.** Auto mode transcribes in 8 s chunks while you keep talking. [More](#recording)
+- **Your own server, if you want one.** Any OpenAI-compatible server, for example [achetronic/parakeet](https://github.com/achetronic/parakeet) on your LAN. [More](#transcription-backends)
+- **Voice notes by POST.** Speak, and it lands in your digital notes, or any other URL, via a body template. [More](#send-to-endpoint)
+- **FUTO Keyboard integration.** Record or send with Saki without switching keyboards. [More](#futo-keyboard-integration)
+
 ## The keyboard
 
 | | |
@@ -62,7 +70,7 @@ Every key gives a short haptic tick.
 Choose one in Settings or on the test screen:
 - **Parakeet (recommended):** NVIDIA Parakeet TDT 0.6B v2 (int8 ONNX), runs entirely on the phone, offline. It is English-only, adds punctuation and capitals, and is much faster on short dictation. Choosing it offers to download the model (661 MB) from Hugging Face; each file is checked against a SHA-256 checksum, and an interrupted download resumes.
 - **Whisper small:** Whisper small (int8 ONNX), also on the phone and offline. The app downloads the model (243 MB) from Hugging Face, checks it and unpacks it.
-- **OpenAI-compatible server:** any OpenAI-compatible `/v1/audio/transcriptions` server. Set its URL, API key and model in Settings. This works with self-hosted servers too, for example a Whisper or Parakeet server on your LAN.
+- **OpenAI-compatible server:** any OpenAI-compatible `/v1/audio/transcriptions` server. Set its URL, API key and model in Settings. This works with self-hosted servers too, for example a Whisper server or [achetronic/parakeet](https://github.com/achetronic/parakeet), a Parakeet server, on your LAN.
 
 The cloud key on the keyboard switches between the server and whichever backend on the phone you chose last.
 
