@@ -18,7 +18,8 @@ OpenAI-compatible server. English only. *Saki* is Latvian for "say!".
 - **Long dictation and meetings.** Auto mode transcribes in 8 s chunks while you keep talking. [More](#recording)
 - **Your own server, if you want one.** Any OpenAI-compatible server, for example [achetronic/parakeet](https://github.com/achetronic/parakeet) on your LAN. [More](#transcription-backends)
 - **Voice notes by POST.** Speak, and it lands in your digital notes, or any other URL, via a body template. [More](#send-to-endpoint)
-- **Quick dictaphone mode.** Replace your digital assistant with Saki: hold the power button, dictate a quick note on the go, and it's sent straight to your notes. [More](#quick-dictaphone-mode)
+- **Quick dictaphone mode.** Replace your digital assistant with Saki: hold the power button, or tap a home screen widget, dictate a quick note on the go, and it's sent straight to your notes. [More](#quick-dictaphone-mode)
+- **Your own words.** A dictionary turns spoken words into what you want written, like "dash" into "-". [More](#dictionary)
 - **FUTO Keyboard integration.** Record or send with Saki without switching keyboards, from the [FUTO Keyboard (Saki)](https://github.com/stark-bit/futo-keyboard-saki) fork. [More](#futo-keyboard-integration)
 
 <img src="docs/screenshots/saki-keyboard-in-use.jpg" height="500"/>
@@ -113,6 +114,9 @@ Record without opening the keyboard: up to 30 s, then the text is sent to an end
 - **Assistant gesture:** in Settings, tap **Use as digital assistant** and choose Saki as the default digital assistant app. The phone's assistant gesture (for example holding the power button, or swiping up from a bottom corner) then starts and stops quick record, sending to the endpoint chosen under **Quick record** in Settings. This replaces your current assistant.
 
 A notification shows while it records and sends, with a Stop button. The result ("Sent to …" or the error) appears as a toast; if sending fails, the text is copied to the clipboard.
+
+### Dictionary
+Settings › **Dictionary** holds entries that replace what you say with what you want written, e.g. "dash" with "-". They apply to every transcription, before it is typed or sent. Case is ignored and only whole words match; when entries overlap, the longer one wins. The dictionary is included in the settings backup.
 
 ### Test screen
 Pictured near the top, with the timings. Open it from the top of Settings, or launch the app. Use it to try each backend:
