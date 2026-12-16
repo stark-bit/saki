@@ -40,7 +40,7 @@ The keyboard (`KeyboardService`) has a **top row** and a **bottom row**.
 | **Switch keyboard key** | Returns to your other keyboard. | a11y "Switch keyboard" | `btnKeyboard` | | exit |
 | **Cursor drag** | Drag on the space key to move the cursor: sideways by characters, up and down by lines. A tap still types a space. | a11y "Space" | `btnSpace`, `CursorDrag` | | trackpad, swipe space |
 | **Bullet key** | Starts a `- ` line. | a11y "New bullet point" | `btnBullet` | | |
-| **Delete key** | A tap deletes the word before the cursor, or a single space, dot, comma or other symbol. Hold to keep deleting. | a11y "Delete" | `btnDel`, `TextEdits.deleteLength` | | backspace |
+| **Delete key** | A tap deletes the word before the cursor, or a single space, dot, comma or other symbol. Hold to keep deleting, faster the longer you hold: at top speed each repeat deletes 2 words, then 3 after another half second. | a11y "Delete" | `btnDel`, `TextEdits.deleteLength`, `DeleteRepeat` | | backspace |
 
 ## Recording and sending
 

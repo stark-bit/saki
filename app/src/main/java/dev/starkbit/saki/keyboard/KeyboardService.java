@@ -298,19 +298,17 @@ public class KeyboardService extends InputMethodService {
     }
 
     private final class DeleteKeyTouch implements View.OnTouchListener {
-        private static final long HOLD_DELAY_MS = 400;
-        private static final long START_INTERVAL_MS = 350;
-        private static final long MIN_INTERVAL_MS = 40;
-        private static final float ACCELERATION = 0.93f;
-
         private long interval;
+        private long heldAtTopSpeedMs;
 
         private final Runnable repeatDelete = new Runnable() {
             @Override
             public void run() {
-                deleteBeforeCursor();
+                int words = DeleteRepeat.words(interval, heldAtTopSpeedMs);
+                for (int i = 0; i < words; i++) deleteBeforeCursor();
                 HapticFeedback.tick(mContext);
-                interval = Math.max(MIN_INTERVAL_MS, (long) (interval * ACCELERATION));
+                if (interval == DeleteRepeat.MIN_INTERVAL_MS) heldAtTopSpeedMs += interval;
+                interval = DeleteRepeat.next(interval);
                 handler.postDelayed(this, interval);
             }
         };
@@ -322,8 +320,9 @@ public class KeyboardService extends InputMethodService {
                 case MotionEvent.ACTION_DOWN:
                     deleteBeforeCursor();
                     HapticFeedback.tick(mContext);
-                    interval = START_INTERVAL_MS;
-                    handler.postDelayed(repeatDelete, HOLD_DELAY_MS);
+                    interval = DeleteRepeat.START_INTERVAL_MS;
+                    heldAtTopSpeedMs = 0;
+                    handler.postDelayed(repeatDelete, DeleteRepeat.HOLD_DELAY_MS);
                     break;
                 case MotionEvent.ACTION_UP:
                 case MotionEvent.ACTION_CANCEL:
