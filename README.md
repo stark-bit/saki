@@ -12,14 +12,6 @@ assistant gesture, without opening the keyboard.
 Transcription runs on the phone (NVIDIA Parakeet or Whisper, offline) or on any
 OpenAI-compatible server. English only. *Saki* is Latvian for "say!".
 
-<img src="docs/screenshots/saki-keyboard-in-use.jpg" height="500"/>
-
-Saki in use in a browser. With the top row collapsed, the keyboard is a single row of keys and most of the page stays visible.
-
-<img src="docs/screenshots/test-screen.jpg" height="500"/> <img src="docs/screenshots/test-screen-long.jpg" height="500"/>
-
-Parakeet on the phone: a short sentence in 170 ms, and a longer dictation (counting to 30) in 2.3 s.
-
 ## At a glance
 
 - **Fast, offline dictation.** Parakeet on the phone turns a short sentence into text in 170 ms. [More](#transcription-backends)
@@ -27,6 +19,14 @@ Parakeet on the phone: a short sentence in 170 ms, and a longer dictation (count
 - **Your own server, if you want one.** Any OpenAI-compatible server, for example [achetronic/parakeet](https://github.com/achetronic/parakeet) on your LAN. [More](#transcription-backends)
 - **Voice notes by POST.** Speak, and it lands in your digital notes, or any other URL, via a body template. [More](#send-to-endpoint)
 - **FUTO Keyboard integration.** Record or send with Saki without switching keyboards. [More](#futo-keyboard-integration)
+
+<img src="docs/screenshots/saki-keyboard-in-use.jpg" height="500"/>
+
+Saki in use in a browser. With the top row collapsed, the keyboard is a single row of keys and most of the page stays visible.
+
+<img src="docs/screenshots/test-screen.jpg" height="500"/> <img src="docs/screenshots/test-screen-long.jpg" height="500"/>
+
+Parakeet on the phone: a short sentence in 170 ms, and a longer dictation (counting to 30) in 2.3 s.
 
 ## The keyboard
 
