@@ -15,7 +15,7 @@ OpenAI-compatible server. English only. *Saki* is Latvian for "say!".
 ## At a glance
 
 - **Offline dictation.** A short sentence is transcribed in about 0.2 s. The model is a one-time download. [More](#transcription-backends)
-- **Long dictation.** Auto mode transcribes in 8 s chunks while you talk and has no length limit, so it can run for hours. It stops after a pause longer than the silence you set, at most 3 s. [More](#recording)
+- **Long dictation.** Auto mode transcribes in 8 s chunks while you talk and keeps running until you tap stop, so it can run for hours. [More](#recording)
 - **Self-hosted server.** Use your own server or any OpenAI-compatible one, for example [achetronic/parakeet](https://github.com/achetronic/parakeet). This is useful if your phone is slow. [More](#transcription-backends)
 - **Voice notes to your notes app.** The text is sent as a POST request to a URL you set, such as your notes app. [More](#send-to-endpoint)
 - **Dictaphone mode.** Hold the power button or tap a home screen widget to record a note of up to 30 s and send it. Saki replaces your phone's assistant app. [More](#dictaphone-mode)
@@ -63,7 +63,7 @@ Every key gives a short haptic tick.
 
 ### Recording
 - **Hold mode:** the mic records while held and audio is sent in 30 s chunks, which gives the model more context.
-- **Auto mode:** audio is sent in 8 s chunks so text appears while you are still speaking. A pause ends the recording; the minimum silence length is set in Settings.
+- **Auto mode:** tap the mic to start and tap again to stop; pauses don't end it. Audio is sent in 8 s chunks so text appears while you are still speaking.
 - Chunks are split at the quietest point near the boundary, so words are not cut in half.
 - You can keep talking while earlier chunks are still being transcribed.
 - Bluetooth headset microphone (optional).
@@ -125,7 +125,7 @@ Pictured near the top, with the timings. Open it from the top of Settings, or la
 - read the result and the time taken, or any error; copy the text with the button.
 
 ### Also included
-- **System voice input** (`RecognitionService`) and `RecognizerIntent.ACTION_RECOGNIZE_SPEECH`, so other apps can use it.
+- **System voice input** (`RecognitionService`) and `RecognizerIntent.ACTION_RECOGNIZE_SPEECH`, so other apps can use it. It stops after a pause; the length is set under *Minimum silence in auto mode* in Settings.
 
 The names used for keys, modes and screens are listed in the [glossary](docs/GLOSSARY.md).
 
