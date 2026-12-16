@@ -14,11 +14,11 @@ OpenAI-compatible server. English only. *Saki* is Latvian for "say!".
 
 ## At a glance
 
-- **Offline dictation.** A short sentence is transcribed in about 0.2 s. The model is a one-time download. [More](#transcription-backends)
-- **Long dictation.** Auto mode transcribes in 8 s chunks while you talk and keeps running until you tap stop, so it can run for hours. [More](#recording)
+- **Offline dictation.** A short sentence is transcribed in about 0.2s. The model is a one-time download. [More](#transcription-backends)
+- **Long dictation.** Auto mode transcribes in 8s chunks while you talk and keeps running until you tap stop, so it can run for hours. [More](#recording)
 - **Self-hosted server.** Use your own server or any OpenAI-compatible one, for example [achetronic/parakeet](https://github.com/achetronic/parakeet). This is useful if your phone is slow. [More](#transcription-backends)
 - **Voice notes to your notes app.** The text is sent as a POST request to a URL you set, such as your notes app. [More](#send-to-endpoint)
-- **Dictaphone mode.** Hold the power button or tap a home screen widget to record a note of up to 30 s and send it. Saki replaces your phone's assistant app. [More](#dictaphone-mode)
+- **Dictaphone mode.** Hold the power button or tap a home screen widget to record a note of up to 30s and send it. Saki replaces your phone's assistant app. [More](#dictaphone-mode)
 - **Personal dictionary.** Fix words the model gets wrong, for example "dash" to "-". [More](#dictionary)
 - **FUTO Keyboard support.** Record with Saki from FUTO Keyboard without switching keyboards, using the [FUTO Keyboard (Saki)](https://github.com/stark-bit/futo-keyboard-saki) fork. [More](#futo-keyboard-integration)
 
@@ -62,8 +62,8 @@ Every key gives a short haptic tick.
 ## Features
 
 ### Recording
-- **Hold mode:** the mic records while held and audio is sent in 30 s chunks, which gives the model more context.
-- **Auto mode:** tap the mic to start and tap again to stop; pauses don't end it. Audio is sent in 8 s chunks so text appears while you are still speaking.
+- **Hold mode:** the mic records while held and audio is sent in 30s chunks, which gives the model more context.
+- **Auto mode:** tap the mic to start and tap again to stop; pauses don't end it. Audio is sent in 8s chunks so text appears while you are still speaking.
 - Chunks are split at the quietest point near the boundary, so words are not cut in half.
 - You can keep talking while earlier chunks are still being transcribed.
 - Bluetooth headset microphone (optional).
@@ -80,12 +80,12 @@ Measured on a OnePlus phone with a Snapdragon SM8845 (`make bench`, second run):
 
 | Clip | Whisper small | Parakeet 0.6B |
 |---|---|---|
-| 3 s | 1.25 s | 0.14 s |
-| 11 s | 1.35 s | 0.56 s |
-| 30 s | 2.0 s | 2.1 s |
+| 3s | 1.25s | 0.14s |
+| 11s | 1.35s | 0.56s |
+| 30s | 2.0s | 2.1s |
 | Peak memory | about 906 MB | about 664 MB |
 
-Whisper always processes a full 30 s window, so even short clips take over a second. Parakeet only processes the audio you recorded.
+Whisper always processes a full 30s window, so even short clips take over a second. Parakeet only processes the audio you recorded.
 
 ### Send to endpoint
 Up to two endpoints can be configured in Settings. Each has:
