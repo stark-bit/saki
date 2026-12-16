@@ -14,13 +14,13 @@ OpenAI-compatible server. English only. *Saki* is Latvian for "say!".
 
 ## At a glance
 
-- **Offline dictation.** Parakeet on the phone turns a short sentence into text in 170 ms. [More](#transcription-backends)
-- **Long dictation.** Auto mode transcribes in 8 s chunks while you keep talking. [More](#recording)
-- **Self-hosted server.** Any OpenAI-compatible server, for example [achetronic/parakeet](https://github.com/achetronic/parakeet) on your LAN. [More](#transcription-backends)
-- **Voice notes to your notes app.** Speak, and it's sent to your digital notes, or any other URL, as a POST request with a body template you set. [More](#send-to-endpoint)
-- **Dictaphone mode.** Replace your digital assistant with Saki: hold the power button, or tap a home screen widget, dictate a quick note on the go, and it's sent straight to your notes. [More](#dictaphone-mode)
-- **Personal dictionary.** Turn spoken words into what you want written, like "dash" into "-". [More](#dictionary)
-- **FUTO Keyboard support.** Record or send with Saki without switching keyboards, from the [FUTO Keyboard (Saki)](https://github.com/stark-bit/futo-keyboard-saki) fork. [More](#futo-keyboard-integration)
+- **Offline dictation.** Speech turns into text on the phone itself, in a fraction of a second, with no internet needed once the model is downloaded. [More](#transcription-backends)
+- **Long dictation.** Keep talking for as long as you need. Auto mode transcribes in 8 s chunks, so the text appears while you speak, and stops when you pause for longer than the silence you set. [More](#recording)
+- **Self-hosted server.** Phone too slow, or you'd rather not run the model on it? Point Saki at your own server instead, for example [achetronic/parakeet](https://github.com/achetronic/parakeet). [More](#transcription-backends)
+- **Voice notes to your notes app.** Speak, and the text is sent straight to your notes app or any other URL. [More](#send-to-endpoint)
+- **Dictaphone mode.** Use Saki instead of Google Assistant or your phone's own assistant: hold the power button, or tap a home screen widget, and dictate a note of up to 30 s that's sent straight to your notes. [More](#dictaphone-mode)
+- **Personal dictionary.** Fix words the model keeps getting wrong, for example so "dash" becomes "-". [More](#dictionary)
+- **FUTO Keyboard support.** Keep FUTO Keyboard and still record with Saki, without switching keyboards, using the [FUTO Keyboard (Saki)](https://github.com/stark-bit/futo-keyboard-saki) fork. [More](#futo-keyboard-integration)
 
 <img src="docs/screenshots/saki-keyboard-in-use.jpg" height="500"/>
 
