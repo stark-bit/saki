@@ -17,7 +17,7 @@
     <string name="error_no_input">Keine Sprache detektiert</string>
     <string name="settings">Einstellungen</string>
     <string name="settings_general">Allgemein</string>
-    <string name="settings_minimum_silence">Mindeststille im Automatikmodus (ms)</string>
+    <string name="settings_minimum_silence">Mindeststille für Spracheingabe (ms)</string>
     <string name="setting_bluetooth">Bluetoothgeräte verwenden</string>
 
 </resources>

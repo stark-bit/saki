@@ -47,7 +47,7 @@ The keyboard (`KeyboardService`) has a **top row** and a **bottom row**.
 | Term | Meaning | UI label | Code | Stored as | Avoid |
 |---|---|---|---|---|---|
 | **Hold mode** | Records while the mic is held; sends audio in 30 s chunks. The default. | | `modeAuto == false` | | normal mode, push-to-talk |
-| **Auto mode** | Tap to start; a pause ends the recording. Sends audio in 8 s chunks. Keeps the screen on while recording. | "Auto mode" | `modeAuto` | `imeModeAuto`, `silenceDurationMs` | automatic mode |
+| **Auto mode** | Tap to start, tap again to stop; pauses don't end it. Sends audio in 8 s chunks. Keeps the screen on while recording. | "Auto mode" | `modeAuto` | `imeModeAuto` | automatic mode |
 | **Chunk** | A piece of a recording that is transcribed on its own, while you keep talking. | | `Recorder.setChunkMs` | | segment |
 | **Send target** | Where dictated text goes: the cursor, or an endpoint. | "Typing at cursor", "Sending to *name*" | `sendTarget`, `SendSession` | `imeSendTarget` | |
 | **Endpoint** | A URL that dictated text is POSTed to. There are two: endpoint 1 and endpoint 2. | "Endpoint 1", "Send to endpoint" (Settings section) | `EndpointSender` | `endpoint1_*`, `endpoint2_*` | webhook, server (that's the backend) |
@@ -69,12 +69,12 @@ The server's address is the **Server URL**, never "endpoint URL", even though it
 |---|---|---|---|---|
 | **Test screen** | Pick a backend, record, see the text and the time taken. Opens from the launcher and from Settings. | "Test transcription" (Settings row) | `TestScreenActivity`, `activity_main.xml` | main screen |
 | **Setup screen** | Opens when a model on the phone is needed but missing. Offers the model download or the server. | "Set up Saki" | `SetupActivity`, `activity_download.xml` | download screen |
-| **Settings** | Backend, server, endpoints, quick record, auto mode silence, Bluetooth, and the rows that open the dictionary screen and the backup screen. | "Settings" | `SettingsActivity` | preferences |
+| **Settings** | Backend, server, endpoints, quick record, voice input silence, Bluetooth, and the rows that open the dictionary screen and the backup screen. | "Settings" | `SettingsActivity` | preferences |
 | **Dictionary screen** | Add, edit and delete dictionary entries, as spoken/written pairs. Saves as you type. Opens from Settings. | "Dictionary" | `DictionaryActivity`, `activity_dictionary.xml` | word list |
 | **Backup screen** | Exports the settings and dictionary to a settings backup, or imports one, replacing them. Opens from Settings. | "Back up settings" | `BackupActivity`, `activity_backup.xml` | sync |
 | **Device check screen** | Debug builds only: a text field that `make device-check` types into. | "Device check field" | `DeviceCheckActivity` (in `src/debug`) | test app |
 | **Device check emulator** | A headless Android emulator on this machine that `make device-check` can drive instead of the phone. Started by `make emulator`, stopped by `make emulator-stop`. | | `saki-check` (virtual device), `emulator-5554` | virtual phone, AVD |
-| **System voice input** | Saki as Android's speech recognizer for other apps. When an app's mic button opens it, a dialog starts listening straight away and returns the text to the app when you pause or tap the mic. | | `VoiceInputService`, `VoiceInputActivity` | |
+| **System voice input** | Saki as Android's speech recognizer for other apps. When an app's mic button opens it, a dialog starts listening straight away and returns the text to the app when you pause or tap the mic. How long a pause ends it is set by *Minimum silence for voice input* in Settings, stored as `silenceDurationMs`. | | `VoiceInputService`, `VoiceInputActivity` | |
 
 ## Names Android stores
 

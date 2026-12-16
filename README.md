@@ -125,7 +125,7 @@ Pictured near the top, with the timings. Open it from the top of Settings, or la
 - read the result and the time taken, or any error; copy the text with the button.
 
 ### Also included
-- **System voice input** (`RecognitionService`) and `RecognizerIntent.ACTION_RECOGNIZE_SPEECH`, so other apps can use it. It stops after a pause; the length is set under *Minimum silence in auto mode* in Settings.
+- **System voice input** (`RecognitionService`) and `RecognizerIntent.ACTION_RECOGNIZE_SPEECH`, so other apps can use it. It stops after a pause; the length is set under *Minimum silence for voice input* in Settings.
 
 The names used for keys, modes and screens are listed in the [glossary](docs/GLOSSARY.md).
 

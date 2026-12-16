@@ -20,7 +20,7 @@
     <string name="settings_button">Settings</string>
     <string name="pref_backend">Transcription backend</string>
     <string name="pref_bluetooth_summary">Record from a connected Bluetooth headset</string>
-    <string name="pref_min_silence_summary">How long a pause ends a recording in auto mode</string>
+    <string name="pref_min_silence_summary">How long a pause ends system voice input, the dialog other apps open</string>
     <string name="send_target_button">Send target</string>
     <string name="settings_endpoints">Send to endpoint</string>
     <string name="settings_endpoints_help">Tap the send target key on the keyboard to cycle: type at cursor → endpoint 1 → endpoint 2. While an endpoint is selected, dictated text is POSTed there instead of typed.</string>
@@ -74,7 +74,7 @@
     <string name="test_done">Done in %1$d ms</string>
     <string name="test_done_with_backend">%1$s · %2$s</string>
     <string name="test_recording">%1$s…</string>
-    <string name="settings_minimum_silence">Minimum silence in auto mode (ms)</string>
+    <string name="settings_minimum_silence">Minimum silence for voice input (ms)</string>
     <string name="setting_bluetooth">Use Bluetooth devices</string>
 
     <string name="settings_openai_endpoint">Server URL</string>
