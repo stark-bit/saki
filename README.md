@@ -12,6 +12,10 @@ assistant gesture, without opening the keyboard.
 Transcription runs on the phone (NVIDIA Parakeet or Whisper, offline) or on any
 OpenAI-compatible server. English only. *Saki* is Latvian for "say!".
 
+<img src="docs/screenshots/saki-keyboard-in-use.jpg" height="500"/>
+
+Saki in use in a browser. With the top row collapsed, the keyboard is a single row of keys and most of the page stays visible.
+
 <img src="docs/screenshots/test-screen.jpg" height="500"/> <img src="docs/screenshots/test-screen-long.jpg" height="500"/>
 
 Parakeet on the phone: a short sentence in 170 ms, and a longer dictation (counting to 30) in 2.3 s.
@@ -26,8 +30,9 @@ Parakeet on the phone: a short sentence in 170 ms, and a longer dictation (count
 | <img src="docs/screenshots/strip-collapsed.jpg" width="380"/> | **Collapsed.** The top row is hidden, leaving only the essentials. |
 
 **Top row**, left to right:
-- `-`, `.` and space. Drag on the space key to move the cursor: sideways by characters, up and down by lines.
+- `-` and `.`.
 - Bullet: starts a new `- ` line, or adds `- ` if the cursor is already at the start of a line.
+- Space. Drag on it to move the cursor: sideways by characters, up and down by lines.
 - Status text: shows the current target, upload results and errors inline, so the keyboard doesn't change height.
 - Pause other audio key: when lit, music and videos pause while you record, so the mic only hears you. Most apps resume when recording stops; apps that ignore Android's audio focus keep playing.
 - Cloud key: switches between the server and the backend on the phone; lit while the server is in use.
@@ -39,7 +44,7 @@ Parakeet on the phone: a short sentence in 170 ms, and a longer dictation (count
 - Send target key: cycles through cursor → endpoint 1 → endpoint 2 and skips endpoints that have no URL. Stays visible when the top row is collapsed.
 - Mic.
 - Switch back to your normal keyboard.
-- Backspace: tap deletes one character; hold deletes whole words and speeds up the longer you hold.
+- Delete: a tap deletes the word before the cursor, or a single space or symbol; hold to keep deleting, faster the longer you hold.
 - Enter.
 
 Every key gives a short haptic tick.
@@ -110,6 +115,19 @@ Pictured at the top. Open it from the top of Settings, or launch the app. Use it
 - **System voice input** (`RecognitionService`) and `RecognizerIntent.ACTION_RECOGNIZE_SPEECH`, so other apps can use it.
 
 The names used for keys, modes and screens are listed in the [glossary](docs/GLOSSARY.md).
+
+## FUTO Keyboard integration
+
+If you'd rather keep a full keyboard, [FUTO Keyboard (Saki)](https://github.com/stark-bit/futo-keyboard-saki) is a fork of [FUTO Keyboard](https://github.com/futo-org/android-keyboard) that hands voice input to Saki. It is a personal, non-commercial modified version, not made or supported by FUTO.
+
+<img src="docs/screenshots/futo-keyboard-saki.jpg" width="380"/>
+
+The outlined keys are the Saki integration:
+- **Mic:** FUTO Keyboard's own voice key. With the setting below on, it records with Saki and types the text at the cursor.
+- **Keyboard key** (added by the fork): switches to the Saki keyboard.
+- **↑** (added by the fork): records and sends the text to the endpoint chosen for quick record in Saki's Settings, instead of typing it.
+
+To turn it on, install Saki, then in the fork open *Settings › Voice Input* and turn on **Use Saki for voice input**. The fork isn't released as an APK; build it from its `saki` branch.
 
 ## Install
 
